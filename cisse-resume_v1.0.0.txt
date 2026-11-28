@@ -1,0 +1,19 @@
+CISSE: Comprehensive Intuitive Simple Structured Exchange
+
+CISSE is a lightweight data format built around a simple idea: data should be easy to read, easy to parse, and efficient to work with, especially in LLM-driven workflows.
+
+I wanted a format that didn't carry the usual baggage of existing formats. JSON is widely adopted and straightforward, but its syntax can become unnecessarily noisy, and it doesn't natively support comments, dates, or reusable references. YAML is more readable in many cases, but its indentation rules and parsing edge cases can make it harder to handle reliably. TOML works well for configuration, although it becomes less convenient as structures grow more complex. XML, meanwhile, often introduces more verbosity than the data itself requires.
+
+CISSE is an attempt to find a practical balance between readability, structure, simplicity, and efficiency, without turning the format into another complicated language.
+
+What's CISSE 1.0.0?
+
+This is a comprehensible self-sufficient efficient high-performance clear clean format for data-exchange in any all contextes. 
+Cisse has clearer and more predictable grammar: The specification now defines a consistent LL(1) grammar and resolves ambiguities around comments (# and //), references (#@), optional type tags (:TYPE:), and typed arrays (TYPE{...}). Type inference also follows a defined order across native types (DGT, BLN, CHR, WD, STR, INT, RL, DT, TST), so implementations can interpret values consistently.
+
+Security built into parsing: CISSE defines explicit limits for document size, nesting depth, item counts, and reference expansion through max_bytes, max_depth, max_items, and max_expanded_nodes. It also handles circular references (#@id), validates UTF-8 escapes, and rejects duplicate keys. These rules help prevent resource exhaustion, uncontrolled recursion, and inconsistent parsing behavior when processing untrusted data.
+
+Less syntax, less overhead: CISSE avoids unnecessary quoting for identifiers that don't need it, uses | as a separator, and groups types directly into array declarations. 
+The result is a more compact representation that can reduce both file size and token consumption, particularly when data is exchanged with LLMs.
+
+CISSE isn't intended to replace every existing format. It's designed to offer a straightforward alternative when compactness, clarity, predictable parsing, and efficient data exchange matter.
