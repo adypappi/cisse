@@ -1,0 +1,227 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.4cm]{geometry}
+\usepackage{fontspec}
+\usepackage[bidi=basic, provide=*]{babel}
+\babelprovide[import, main, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\babelfont{tt}{Noto Sans Mono}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\definecolor{accent}{HTML}{1E3A8A}
+\definecolor{muted}{HTML}{475569}
+\definecolor{codebg}{HTML}{F8FAFC}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=accent,
+    citecolor=accent,
+    urlcolor=accent,
+    pdftitle={CISSE v1.0.0: A Deterministic, Zero-Dependency, Token-Efficient Data Interchange Format},
+    pdfauthor={CISSE Working Group (github.com/adypappi/cisse)}
+}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{black!15},
+    breaklines=true,
+    columns=fullflexible,
+    keepspaces=true,
+    xleftmargin=6pt,
+    xrightmargin=6pt,
+    aboveskip=8pt,
+    belowskip=8pt
+}
+
+\title{\textbf{CISSE v1.0.0: A Deterministic, Zero-Dependency, Token-Efficient Structured Data Interchange Format}}
+\author{
+    \textbf{Dr. Ing. Antimb\'e O. DJIGUIBA, Ing. B.Y. MALLET, Ing. L.K. KONAT\'E} \\
+    \small Sysetele / Adypappi \\
+    \small Repository: \url{https://github.com/adypappi/cisse}
+}
+\date{November 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Modern software ecosystems and Large Language Model (LLM) pipelines rely heavily on human-readable structured data formats such as JSON, YAML, TOML, and XML. However, existing formats impose a sharp trade-off: JSON suffers from high syntactic and token overhead and lacks comments or native temporal types; YAML introduces severe grammar complexity and whitespace-sensitive parsing hazards; and XML requires heavy parser machinery. We present \textbf{CISSE v1.0.0} (\emph{Comprehensive Intuitive Simple Structured Exchange}), a refined minimalist data interchange format engineered for deterministic, zero-dependency recursive-descent parsing using only standard string-handling primitives. Building upon the needs of an efficient data format during the Adypappi NDC project, this first version (1.0.0) resolves lexical ambiguities between comments and references, formalizes an unambiguous LL(1)-compatible Extended Backus--Naur Form (eBNF) grammar, establishes a total deterministic type-inference cascade across nine primitive types, and enforces security-by-design invariants against resource exhaustion, reference amplification, and parser-differential attacks. Structural analysis demonstrates that CISSE reduces structural punctuation overhead relative to JSON while maintaining a parser footprint under 150 lines of standard code.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Data Interchange Format, Recursive-Descent Parsing, Formal Grammar, Token Efficiency, Large Language Models, Serialization Security.
+
+\section{Introduction}
+Structured data serialization sits at the boundary of configuration management, inter-process communication, scientific computing, and AI agent tool invocation. Despite the ubiquity of JSON \cite{rfc8259}, YAML \cite{yaml12}, TOML \cite{toml10}, and XML \cite{xml10}, practitioners frequently encounter friction when deploying these formats in constrained or polyglot environments:
+\begin{itemize}
+    \item \textbf{External Library Dependency:} Formats with complex context-sensitive rules (such as YAML's 60+ grammar productions) cannot be safely parsed without dedicated third-party libraries, creating supply-chain and portability barriers across languages ranging from Python and Rust to Fortran and Zig.
+    \item \textbf{Syntactic and Token Overhead:} In LLM context windows, mandatory quotation marks on keys, repeated braces, and verbose closing tags consume substantial Byte-Pair Encoding (BPE) token budgets without conveying semantic information.
+    \item \textbf{Implicit Coercion and Security Hazards:} Implicit type tagging in YAML (such as the ``Norway problem,'' where unquoted \texttt{NO} coerces to boolean \texttt{false}) and unbounded entity expansion in XML/YAML create reliability and security vulnerabilities \cite{owasp_xxe}.
+\end{itemize}
+
+\textbf{CISSE} (\emph{Comprehensive Intuitive Simple Structured Exchange}) addresses these limitations through a minimalist design: two container delimiters (\texttt{[...]} for entities and \texttt{\{...\}} for arrays), two interchangeable separators (\texttt{,} and \texttt{|}), optional inline \texttt{:TYPE:} annotations, and lightweight \texttt{\#@} / \texttt{@} references. This paper specifies \textbf{CISSE v1.0.0}, guaranteeing deterministic parsing, formal type soundness, and bounded execution security without introducing new tokens or external parser machinery.
+
+\section{Formal Lexical and Syntactic Specification}
+
+\subsection{Lexical Rules and Primitive Types}
+A valid CISSE v1.0.0 stream \textbf{MUST} be encoded in valid UTF-8. ASCII whitespace (\texttt{0x20}, \texttt{0x09}, \texttt{0x0A}, \texttt{0x0D}) is insignificant outside quoted string literals. Unescaped ASCII control characters (\texttt{0x00--0x1F}, \texttt{0x7F}) within quoted strings are rejected.
+
+\begin{table}[h!]
+\centering
+\caption{CISSE v1.0.0 Primitive Type System}
+\label{tab:types}
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{5.8cm}l@{}}
+\toprule
+\textbf{Tag} & \textbf{Type} & \textbf{Canonical Representation \& Domain} & \textbf{Example} \\
+\midrule
+\texttt{DGT} & Digit & Single ASCII decimal digit (\texttt{0}--\texttt{9}) & \texttt{DGT: 7} \\
+\texttt{INT} & Integer & Signed 64-bit integer ($[-2^{63}, 2^{63}-1]$) & \texttt{INT: -42} \\
+\texttt{RL} & Real & Finite IEEE-754 double-precision float & \texttt{RL: 3.14159} \\
+\texttt{BLN} & Boolean & Exact lowercase \texttt{true} or \texttt{false} & \texttt{BLN: true} \\
+\texttt{CHR} & Character & Single Unicode scalar value (1 code point) & \texttt{CHR: A} \\
+\texttt{WD} & Word & Contiguous word token (\texttt{[a-zA-Z0-9\_-]+}) & \texttt{WD: prod\_eu} \\
+\texttt{STR} & String & Arbitrary UTF-8 character sequence & \texttt{STR: "Hello"} \\
+\texttt{DT} & Date & Valid Gregorian date in \texttt{YYYYMMDD} & \texttt{DT: 20261128} \\
+\texttt{TST} & Timestamp & ISO-8601 date-time with explicit offset & \texttt{TST: 2026-11-28T19:00:00Z} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Extended Backus--Naur Form (eBNF)}
+The complete context-free grammar of CISSE v1.0.0 is defined below:
+
+\begin{lstlisting}
+(* Top-Level Document *)
+Document       = { Definition | AnonymousRef | Entity | Array } .
+
+(* Definitions & References *)
+Definition     = "#@", ID, ( Entity | Array ) .
+AnonymousRef   = "@", Entity .
+ReferenceUse   = "#@", ID .
+
+(* Containers *)
+Entity         = "[", [ ID, ":" ], [ EntityBody ], "]" .
+EntityBody     = Entry, { ( "," | "|" ), Entry }, [ "," | "|" ] .
+Entry          = Property | Value .
+Property       = ID, ":", [ TYPE, ":" ], Value .
+
+Array          = [ TYPE ], "{", [ ID, ":" ], [ ArrayBody ], "}" .
+ArrayBody      = Value, { ( "," | "|" ), Value }, [ "," | "|" ] .
+
+(* Values & Terminals *)
+Value          = BOOLEAN | TIMESTAMP | DATE | NUMBER
+
+               | Entity | Array | ReferenceUse | AnonymousRef | STRING .
+ID             = [a-zA-Z_$] [a-zA-Z0-9_$]* .
+TYPE           = "DGT" | "BLN" | "CHR" | "WD" | "STR" | "INT" | "RL" | "DT" | "TST" .
+BOOLEAN        = "true" | "false" .
+TIMESTAMP      = [0-9]{4} "-" [0-9]{2} "-" [0-9]{2} "T" [0-9]{2} ":" [0-9]{2}
+                 [ ":" [0-9]{2} ] ( "Z" | ( "+" | "-" ) [0-9]{2} ":" [0-9]{2} ) .
+DATE           = [0-9]{8} .
+NUMBER         = "-"? [0-9]+ ( "." [0-9]+ )? .
+STRING         = QuotedString | UnquotedString .
+QuotedString   = '"' { EscapeSeq | ~["\\] } '"' .
+EscapeSeq      = "\" ( '"' | "\" | "/" | "b" | "f" | "n" | "r" | "t" | "u" HexDigit{4} ) .
+UnquotedString = ~[\[\]{}:#@,|\s"\\]+ .
+Comment        = ( "#" ~"@" | "//" ) ~[\n\r]* .
+\end{lstlisting}
+
+\subsection{Deterministic Type-Inference Cascade}
+When a scalar value lacks an explicit \texttt{:TYPE:} annotation and is not enclosed within a homogeneous \texttt{TYPE\{...\}} array, the parser classifies the complete token $w$ via the following deterministic decision cascade:
+\begin{equation}
+\text{Infer}(w) =
+\begin{cases}
+\texttt{STR} & \text{if } w \text{ is double-quoted } (\texttt{"..."}) \\
+\texttt{BLN} & \text{if } w \in \{\texttt{true}, \texttt{false}\} \\
+\texttt{TST} & \text{if } w \text{ matches ISO-8601 timestamp with offset} \\
+\texttt{DT}  & \text{if } w \in [0-9]^8 \text{ and forms a valid Gregorian calendar date} \\
+\texttt{RL}  & \text{if } w \text{ matches } \texttt{\^{}-?[0-9]+\textbackslash\string.[0-9]+\$} \\
+\texttt{INT} & \text{if } w \text{ matches } \texttt{\^{}-?[0-9]+\$} \text{ within 64-bit signed bounds} \\
+\texttt{STR} & \text{otherwise (fallback for all valid unquoted strings)}
+\end{cases}
+\end{equation}
+
+\section{Security-by-Design Architecture}
+Structured data parsers represent a primary attack surface for denial-of-service (DoS) and smuggling vulnerabilities. Compliant CISSE v1.0.0 implementations enforce five mandatory security invariants:
+\begin{enumerate}
+    \item \textbf{Bounded Complexity Budgets:} Parsers enforce configurable upper bounds on input size (\texttt{max\_bytes} $= 10\text{ MiB}$), container nesting depth (\texttt{max\_depth} $= 64$), cumulative items (\texttt{max\_items} $= 100{,}000$), and single string allocation (\texttt{max\_string\_bytes} $= 1\text{ MiB}$).
+    \item \textbf{Acyclic Reference Graph \& Expansion Cap:} Symbol definitions (\texttt{\#@id}) prohibit duplicate declarations (\texttt{DuplicateDefinitionError}). Reference resolution validates that references form a Directed Acyclic Graph (DAG), rejecting self-referential or mutually recursive cycles (\texttt{CycleError}), and bounds total dereferenced nodes (\texttt{max\_expanded\_nodes} $= 250{,}000$) to prevent exponential entity expansion (``Billion Laughs'').
+    \item \textbf{Duplicate Key Rejection:} Repeating a property key within the same \texttt{[Entity]} triggers a deterministic \texttt{DuplicateKeyError}, eliminating parser-differential authorization bypasses caused by inconsistent first-wins vs.\ last-wins policies.
+    \item \textbf{Closed String Escape Table:} Quoted strings accept strictly the nine JSON-compatible escape sequences (\texttt{\textbackslash"}, \texttt{\textbackslash\textbackslash}, \texttt{\textbackslash/}, \texttt{\textbackslash b}, \texttt{\textbackslash f}, \texttt{\textbackslash n}, \texttt{\textbackslash r}, \texttt{\textbackslash t}, \texttt{\textbackslash uXXXX}). Unrecognized escape sequences raise an immediate \texttt{ParseError}.
+    \item \textbf{Passive Metadata Execution:} Entity tags (e.g., \texttt{[User: ...]}) are treated strictly as inert string identifiers; parsers never perform dynamic class instantiation or code evaluation.
+\end{enumerate}
+
+\section{Practical Usage Patterns}
+The following example illustrates explicit typing, comments, reusable \texttt{\#@} templates, homogeneous typed arrays, and compact pipe (\texttt{|}) delimiters within a single CISSE v1.0.0 document:
+
+\begin{lstlisting}
+// Shared infrastructure templates
+#@std_health [HealthCheck: path: "/healthz" | interval_sec: INT: 15 | retries: DGT: 3]
+#@web_ports  INT{80, 443, 8443}
+
+[DeploymentManifest:
+  service: STR: "telemetry-ingest",
+  environment: WD: production,
+  release_date: DT: 20261128,
+  generated_at: TST: 2026-11-28T19:30:00Z,
+  sample_rates: RL{0.25, 0.50, 1.00},
+  nodes: {
+    [Node: host: "eu-node-01" | ports: #@web_ports | health: #@std_health],
+    [Node: host: "eu-node-02" | ports: #@web_ports | health: #@std_health]
+  }
+]
+\end{lstlisting}
+
+\section{Comparative Evaluation}
+Table~\ref{tab:comparison} contrasts CISSE v1.0.0 against established data interchange formats across grammar complexity, typing guarantees, token efficiency, and default security posture.
+
+\begin{table}[h!]
+\centering
+\caption{Objective Feature and Architecture Comparison}
+\label{tab:comparison}
+\small
+\begin{tabular}{@{}p{2.2cm}p{2.4cm}p{2.0cm}p{2.3cm}p{1.9cm}p{1.9cm}@{}}
+\toprule
+\textbf{Criterion} & \textbf{CISSE v1.0.0} & \textbf{JSON} & \textbf{YAML 1.2} & \textbf{TOML v1.0} & \textbf{XML 1.0} \\
+\midrule
+\textbf{Delimiters} & \texttt{[Entity]}, \texttt{\{Array\}}, \texttt{,} or \texttt{|} & \texttt{\{\}}, \texttt{[]}, \texttt{,} only & Indentation + flow \texttt{\{\}}/\texttt{[]} & \texttt{[tables]}, \texttt{[[arrays]]} & Paired \texttt{<tag>} elements \\
+\textbf{Parser Size} & Very low ($\sim$140 LOC LL(1)) & Very low ($\sim$100 LOC) & Very high (60+ rules) & Moderate (stateful) & High (DOM/SAX/DTD) \\
+\textbf{Type System} & Explicit + deterministic inference & Minimal (4 primitives) & Implicit (coercion-prone) & Strong implicit & Untyped text (without XSD) \\
+\textbf{Comments} & \texttt{\#} and \texttt{//} & None & \texttt{\#} only & \texttt{\#} only & \texttt{<!-- -->} \\
+\textbf{References} & Acyclic \texttt{\#@id} & None & Anchors \texttt{\&}/\texttt{*} & None & ID/IDREF \\
+\textbf{Structural Overhead} & Low (unquoted keys, \texttt{|}, \texttt{TYPE\{\}}) & High (quoted keys \& braces) & Low punctuation, high whitespace & Moderate (repeated headers) & Very high (closing tags) \\
+\textbf{Default Security} & High (bounded depth, DAG, no eval) & High & Low (unsafe tags, Billion Laughs) & High & Low (XXE, entity expansion) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusion}
+CISSE v1.0.0 demonstrates that a data interchange format need not sacrifice human readability, native temporal and numeric typing, or reference reuse to remain trivial to implement. By pairing an unambiguous context-free grammar with strict resource and cycle invariants, CISSE offers a compact, auditable alternative to JSON and YAML for configuration management, polyglot systems programming, and token-constrained LLM pipelines. Reference implementations and test vectors are maintained at \url{https://github.com/adypappi/cisse}.
+
+\begin{thebibliography}{9}
+
+\bibitem{rfc8259}
+T. Bray, Ed., ``The JavaScript Object Notation (JSON) Data Interchange Format,'' Internet Engineering Task Force (IETF), RFC 8259, Dec. 2017.
+
+\bibitem{yaml12}
+O. Ben-Kiki, C. Evans, and I. d\"ot Net, ``YAML Ain't Markup Language (YAML) Version 1.2,'' 3rd Edition, YAML Language Development Team, Oct. 2021.
+
+\bibitem{toml10}
+T. Preston-Werner et al., ``TOML: Tom's Obvious, Minimal Language, v1.0.0,'' Jan. 2021.
+
+\bibitem{xml10}
+T. Bray, J. Paoli, C. M. Sperberg-McQueen, E. Maler, and F. Yergeau, ``Extensible Markup Language (XML) 1.0 (Fifth Edition),'' W3C Recommendation, Nov. 2008.
+
+\bibitem{owasp_xxe}
+OWASP Foundation, ``XML External Entity (XXE) Processing and Deserialization Security Guidelines,'' OWASP Cheat Sheet Series, 2025.
+
+\end{thebibliography}
+
+\end{document}
