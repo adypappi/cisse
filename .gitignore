@@ -1,0 +1,57 @@
+##  do nor yet commit .tex file before the official publication of the article on google schoolar
+*.tex
+## Core LaTeX auxiliary files
+*.aux
+*.lof
+*.log
+*.lot
+*.fls
+*.out
+*.toc
+
+## Intermediate documents
+*.dvi
+*.xdv
+*-converted-to.*
+# Uncomment to ignore compiled PDFs (keep commented if tracking PDF figures/output):
+# *.pdf
+
+## Bibliography (BibTeX / BibLaTeX / Biber)
+*.bbl
+*.bcf
+*.blg
+*-blx.aux
+*-blx.bib
+*.run.xml
+
+## Build tools & SyncTeX
+*.fdb_latexmk
+*.synctex
+*.synctex(busy)
+*.synctex.gz
+*.synctex.gz(busy)
+*.pdfsync
+
+## Common packages (Beamer, Glossaries, Indexes, Minted, SVG, TikZ)
+*.nav
+*.snm
+*.vrb
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.glsdefs
+*.idx
+*.ilg
+*.ind
+*.ist
+*.lol
+_minted*
+*.pyg
+svg-inkscape/
+*.dpth
+*.md5
+*.auxlock
+
