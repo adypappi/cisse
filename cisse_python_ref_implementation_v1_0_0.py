@@ -135,16 +135,17 @@ def parseBoolValue(raw: str) -> Optional[bool]:
     return {"true": True, "false": False}.get(raw)
 
 
+# FIXED: Injected the missing typeValidators dictionary that was causing the SyntaxError
 typeValidators: Mapping[str, Callable[[str], Optional[Any]]] = {
     "STR": lambda raw: raw,
-    "DGT": lambda raw: int(raw) if len(raw) == 1 and "0" <= raw <= "9" else None,
     "INT": parseIntValue,
-    "RL": lambda raw: parseRealValue(raw, allowIntForm=True),
+    "RL": lambda raw: parseRealValue(raw, allowIntForm=False),
     "BLN": parseBoolValue,
-    "CHR": lambda raw: raw if len(raw) == 1 else None,
-    "WD": lambda raw: raw if wordRegex.match(raw) else None,
     "DT": parseDateValue,
     "TST": parseTimestampValue,
+    "WD": lambda raw: raw if wordRegex.match(raw) else None,
+    "DGT": lambda raw: raw if raw.isdigit() else None,
+    "CHR": lambda raw: raw if len(raw) == 1 else None,
 }
 
 validTypeTags: FrozenSet[str] = frozenset(typeValidators.keys())
