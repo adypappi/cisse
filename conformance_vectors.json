@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "valid": [
+    {
+      "name": "01_all_10_types_and_null",
+      "cisse": "[V11: d: DGT: 7 | c: CHR: A | b: BLN: true | i: INT: -42 | r: RL: 3.14 | dt: DT: 20261227 | ts: TST: 2026-12-27T17:43:52+01:00 | w: WD: prod_eu | s: STR: \"ok\" | n: NUL: null | inf_n: null | q_null: \"null\"]",
+      "expected_json": "[{\"V11\":{\"b\":true,\"c\":\"A\",\"d\":\"7\",\"dt\":\"20261227\",\"i\":-42,\"inf_n\":null,\"n\":null,\"q_null\":\"null\",\"r\":3.14,\"s\":\"ok\",\"ts\":\"2026-12-27T17:43:52+01:00\",\"w\":\"prod_eu\"}}]"
+    },
+    {
+      "name": "02_template_reuse_ports",
+      "cisse": "#@p INT{80, 443} [Svc: ports: #@p | tls: true]",
+      "expected_json": "[[80,443],{\"Svc\":{\"ports\":[80,443],\"tls\":true}}]"
+    },
+    {
+      "name": "03_comments_hash_and_slash",
+      "cisse": "# top hash comment\n// top slash comment\n[Cfg: a: 1 | // inline slash\n b: 2 # inline hash\n]",
+      "expected_json": "[{\"Cfg\":{\"a\":1,\"b\":2}}]"
+    },
+    {
+      "name": "04_empty_containers_and_trailing_seps",
+      "cisse": "[Edge: e1: [], e2: [Sub:], a1: {}, a2: INT{}, trailing: {1, 2,}, pipe_end: [P: k: true |]]",
+      "expected_json": "[{\"Edge\":{\"a1\":[],\"a2\":[],\"e1\":{},\"e2\":{\"Sub\":{}},\"pipe_end\":{\"P\":{\"k\":true}},\"trailing\":[1,2]}}]"
+    },
+    {
+      "name": "05_anonymous_ref_and_named_array",
+      "cisse": "[Wrap: job: @[Task: id: 9 | ok: false] | items: {Batch: 10, 20}]",
+      "expected_json": "[{\"Wrap\":{\"items\":{\"Batch\":[10,20]},\"job\":{\"Task\":{\"id\":9,\"ok\":false}}}}]"
+    },
+    {
+      "name": "06_repeated_named_child_entities",
+      "cisse": "[Owner: name: Bernard | [Car: make: Peugeot] | [Car: make: Renault] | \"bonus\"]",
+      "expected_json": "[{\"Owner\":{\"Car\":[{\"make\":\"Peugeot\"},{\"make\":\"Renault\"}],\"_children\":[\"bonus\"],\"name\":\"Bernard\"}}]"
+    },
+    {
+      "name": "07_int64_min_and_max_bounds",
+      "cisse": "[Bounds: lo: -9223372036854775808 | hi: 9223372036854775807]",
+      "expected_json": "[{\"Bounds\":{\"hi\":9223372036854775807,\"lo\":-9223372036854775808}}]"
+    },
+    {
+      "name": "08_leap_year_vs_8digit_int_fallback",
+      "cisse": "[Dates: leap: 20240229 | not_date_int: 99999999 | explicit_int_date: INT: 20260101]",
+      "expected_json": "[{\"Dates\":{\"explicit_int_date\":20260101,\"leap\":\"20240229\",\"not_date_int\":99999999}}]"
+    },
+    {
+      "name": "09_quoted_overrides_prevent_coercion",
+      "cisse": "[Strings: s_true: \"true\" | s_false: \"false\" | s_null: \"null\" | s_int: \"42\" | s_dt: \"20261228\"]",
+      "expected_json": "[{\"Strings\":{\"s_dt\":\"20261228\",\"s_false\":\"false\",\"s_int\":\"42\",\"s_null\":\"null\",\"s_true\":\"true\"}}]"
+    },
+    {
+      "name": "10_unicode_and_json_escapes",
+      "cisse": "[Esc: txt: \"a\\\"b\\\\c\\/d\\be\\ff\\ng\\rh\\ti\\u00e9\"]",
+      "expected_json": "[{\"Esc\":{\"txt\":\"a\\\"b\\\\c/d\\be\\ff\\ng\\rh\\tié\"}}]"
+    },
+    {
+      "name": "11_per_element_explicit_types_in_array",
+      "cisse": "[Mix: arr: {INT: 5, DGT: 5, RL: 5.5, NUL: null}]",
+      "expected_json": "[{\"Mix\":{\"arr\":[5,\"5\",5.5,null]}}]"
+    },
+    {
+      "name": "12_unquoted_paths_with_slashes",
+      "cisse": "[Http: live: /healthz | api: /v1/cisse/parse]",
+      "expected_json": "[{\"Http\":{\"api\":\"/v1/cisse/parse\",\"live\":\"/healthz\"}}]"
+    },
+    {
+      "name": "13_timestamp_without_seconds_and_negative_offset",
+      "cisse": "[Time: t1: 2026-12-28T02:40Z | t2: 2026-12-28T02:40:15-05:00]",
+      "expected_json": "[{\"Time\":{\"t1\":\"2026-12-28T02:40Z\",\"t2\":\"2026-12-28T02:40:15-05:00\"}}]"
+    },
+    {
+      "name": "14_nested_shared_templates",
+      "cisse": "#@leaf [L: v: 1]\n#@mid [M: a: #@leaf | b: #@leaf]\n[Top: m: #@mid]",
+      "expected_json": "[{\"L\":{\"v\":1}},{\"M\":{\"a\":{\"L\":{\"v\":1}},\"b\":{\"L\":{\"v\":1}}}},{\"Top\":{\"m\":{\"M\":{\"a\":{\"L\":{\"v\":1}},\"b\":{\"L\":{\"v\":1}}}}}}]"
+    },
+    {
+      "name": "15_unnamed_top_level_entity_and_typed_null_array",
+      "cisse": "[k1: alpha | k2: NUL{null, null}]",
+      "expected_json": "[{\"k1\":\"alpha\",\"k2\":[null,null]}]"
+    }
+  ],
+  "invalid": [
+    {"name": "01_duplicate_key", "cisse": "[A: k: 1, k: 2]"},
+    {"name": "02_duplicate_definition", "cisse": "#@x [A: k: 1] #@x [A: k: 2]"},
+    {"name": "03_undefined_reference", "cisse": "[A: k: #@missing]"},
+    {"name": "04_forward_reference_default_blocked", "cisse": "[A: k: #@later] #@later [B: v: 1]"},
+    {"name": "05_bad_gregorian_date_feb30", "cisse": "[A: d: DT: 20260230]"},
+    {"name": "06_bad_non_leap_feb29", "cisse": "[A: d: DT: 20260229]"},
+    {"name": "07_bad_timestamp_missing_offset", "cisse": "[A: t: TST: 2026-12-28T02:00:00]"},
+    {"name": "08_bad_null_tag_value", "cisse": "[A: n: NUL: nil]"},
+    {"name": "09_bad_digit_multi", "cisse": "[A: d: DGT: 12]"},
+    {"name": "10_bad_char_multi", "cisse": "[A: c: CHR: AB]"},
+    {"name": "11_bad_word_punctuation", "cisse": "[A: w: WD: \"hello world\"]"},
+    {"name": "12_int64_positive_overflow", "cisse": "[A: i: 9223372036854775808]"},
+    {"name": "13_int64_negative_overflow", "cisse": "[A: i: -9223372036854775809]"},
+    {"name": "14_illegal_hex_escape", "cisse": "[A: s: \"a\\xb\"]"},
+    {"name": "15_unpaired_utf16_surrogate", "cisse": "[A: s: \"\\uD800\"]"},
+    {"name": "16_unescaped_control_char", "cisse": "[A: s: \"bad\tchar\"]"},
+    {"name": "17_unterminated_entity", "cisse": "[A: k: 1"},
+    {"name": "18_scalar_tag_on_compound_node", "cisse": "[A: k: INT: [B: v: 1]]"}
+  ]
+}

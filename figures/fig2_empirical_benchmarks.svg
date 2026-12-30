@@ -1,0 +1,299 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 586" width="780" height="586">
+  <rect x="1" y="1" width="778" height="584" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <clipPath id="cardClip1"><rect x="12" y="12" width="372" height="294" rx="7.0"/></clipPath>
+  <rect x="14" y="14.5" width="372" height="294" rx="7.0" fill="#0f172a" fill-opacity="0.045"/>
+  <rect x="12" y="12" width="372" height="294" rx="7.0" fill="#ffffff"/>
+  <g clip-path="url(#cardClip1)"><rect x="12" y="12" width="372" height="38" fill="#f1f5f9"/><rect x="12" y="12" width="372" height="4.0" fill="#1e3a8a"/></g>
+  <line x1="12" y1="50" x2="384" y2="50" stroke="#cbd5e1" stroke-width="1.1"/>
+  <rect x="12" y="12" width="372" height="294" rx="7.0" fill="none" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="198.0" y="28.5" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="12.0" font-weight="700" fill="#0f172a">(a) Pure-Python Parse Latency (Median &amp; IQR, ms)</text>
+  <text x="198.0" y="41.5" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.6" fill="#475569">Log₁₀ scale across D1–D4 (31 trials, 15 for pyhocon; whiskers: p25–p75)</text>
+  <rect x="26" y="57" width="9" height="9" rx="2" fill="#2563eb"/>
+  <text x="39" y="65" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.6" font-weight="600" fill="#1e293b">CISSE loads</text>
+  <rect x="116" y="57" width="9" height="9" rx="2" fill="#0284c7"/>
+  <text x="129" y="65" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.6" font-weight="600" fill="#1e293b">tomllib</text>
+  <rect x="184" y="57" width="9" height="9" rx="2" fill="#ea580c"/>
+  <text x="197" y="65" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.6" font-weight="600" fill="#1e293b">PyYAML Safe</text>
+  <rect x="284" y="57" width="9" height="9" rx="2" fill="#dc2626"/>
+  <text x="297" y="65" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.6" font-weight="600" fill="#1e293b">pyhocon</text>
+  <line x1="82.8" y1="73" x2="82.8" y2="285" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="82.8" y="298" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="9.2" fill="#64748b">2</text>
+  <line x1="132.4" y1="73" x2="132.4" y2="285" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="132.4" y="298" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="9.2" fill="#64748b">10</text>
+  <line x1="181.9" y1="73" x2="181.9" y2="285" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="181.9" y="298" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="9.2" fill="#64748b">50</text>
+  <line x1="224.5" y1="73" x2="224.5" y2="285" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="224.5" y="298" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="9.2" fill="#64748b">200</text>
+  <line x1="267.1" y1="73" x2="267.1" y2="285" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="267.1" y="298" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="9.2" fill="#64748b">800</text>
+  <line x1="74" y1="73" x2="74" y2="285" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="68" y="97.0" text-anchor="end" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">D1 K8s</text>
+  <text x="68" y="109.0" text-anchor="end" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="8.6" fill="#64748b">(factored)</text>
+  <rect x="74" y="77.0" width="65.1" height="9.2" rx="1.8" fill="#2563eb"/>
+  <text x="143.5" y="84.8" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="700" fill="#1e3a8a">12.5 ms</text>
+  <rect x="74" y="88.2" width="64.3" height="9.2" rx="1.8" fill="#0284c7"/>
+  <line x1="137.9" y1="92.8" x2="139.3" y2="92.8" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="137.9" y1="90.6" x2="137.9" y2="95.0" stroke="#0f172a" stroke-width="1.0"/>
+  <line x1="139.3" y1="90.6" x2="139.3" y2="95.0" stroke="#0f172a" stroke-width="1.0"/>
+  <text x="143.3" y="96.0" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="400" fill="#0369a1">12.1 ms</text>
+  <rect x="74" y="99.4" width="119.0" height="9.2" rx="1.8" fill="#ea580c"/>
+  <line x1="191.5" y1="104.0" x2="195.5" y2="104.0" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="191.5" y1="101.8" x2="191.5" y2="106.2" stroke="#0f172a" stroke-width="1.0"/>
+  <line x1="195.5" y1="101.8" x2="195.5" y2="106.2" stroke="#0f172a" stroke-width="1.0"/>
+  <text x="199.5" y="107.2" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="600" fill="#c2410c">71.8 ms</text>
+  <rect x="74" y="110.6" width="177.4" height="9.2" rx="1.8" fill="#dc2626"/>
+  <text x="256.0" y="118.4" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="600" fill="#991b1b">480 ms</text>
+  <text x="68" y="148.5" text-anchor="end" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">D2 LLM</text>
+  <text x="68" y="160.5" text-anchor="end" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="8.6" fill="#64748b">(flat)</text>
+  <rect x="74" y="128.5" width="76.1" height="9.2" rx="1.8" fill="#2563eb"/>
+  <text x="154.2" y="136.3" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="700" fill="#1e3a8a">17.8 ms</text>
+  <rect x="74" y="139.7" width="55.0" height="9.2" rx="1.8" fill="#0284c7"/>
+  <text x="133.4" y="147.5" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="400" fill="#0369a1">9.0 ms</text>
+  <rect x="74" y="150.9" width="125.0" height="9.2" rx="1.8" fill="#ea580c"/>
+  <line x1="198.4" y1="155.5" x2="200.0" y2="155.5" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="198.4" y1="153.3" x2="198.4" y2="157.7" stroke="#0f172a" stroke-width="1.0"/>
+  <line x1="200.0" y1="153.3" x2="200.0" y2="157.7" stroke="#0f172a" stroke-width="1.0"/>
+  <text x="204.0" y="158.7" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="600" fill="#c2410c">87.4 ms</text>
+  <rect x="74" y="162.1" width="179.8" height="9.2" rx="1.8" fill="#dc2626"/>
+  <line x1="253.5" y1="166.7" x2="255.5" y2="166.7" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="253.5" y1="164.5" x2="253.5" y2="168.9" stroke="#0f172a" stroke-width="1.0"/>
+  <line x1="255.5" y1="164.5" x2="255.5" y2="168.9" stroke="#0f172a" stroke-width="1.0"/>
+  <text x="259.5" y="169.9" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="600" fill="#991b1b">519 ms</text>
+  <text x="68" y="200.0" text-anchor="end" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">D3 IoT</text>
+  <text x="68" y="212.0" text-anchor="end" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="8.6" fill="#64748b">(flat)</text>
+  <rect x="74" y="180.0" width="82.7" height="9.2" rx="1.8" fill="#2563eb"/>
+  <text x="161.3" y="187.8" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="700" fill="#1e3a8a">22.1 ms</text>
+  <rect x="74" y="191.2" width="62.2" height="9.2" rx="1.8" fill="#0284c7"/>
+  <text x="140.7" y="199.0" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="400" fill="#0369a1">11.3 ms</text>
+  <rect x="74" y="202.4" width="131.0" height="9.2" rx="1.8" fill="#ea580c"/>
+  <text x="209.4" y="210.2" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="600" fill="#c2410c">106 ms</text>
+  <rect x="74" y="213.6" width="188.5" height="9.2" rx="1.8" fill="#dc2626"/>
+  <text x="266.7" y="221.4" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="600" fill="#991b1b">688 ms</text>
+  <text x="68" y="251.5" text-anchor="end" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">D4 Repo</text>
+  <text x="68" y="263.5" text-anchor="end" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="8.6" fill="#64748b">(OpenAPI)</text>
+  <rect x="74" y="231.5" width="29.8" height="9.2" rx="1.8" fill="#2563eb"/>
+  <text x="108.0" y="239.3" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="700" fill="#1e3a8a">3.9 ms</text>
+  <rect x="74" y="242.7" width="11.2" height="9.2" rx="1.8" fill="#0284c7"/>
+  <text x="89.8" y="250.5" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="400" fill="#0369a1">2.2 ms</text>
+  <rect x="74" y="253.9" width="85.9" height="9.2" rx="1.8" fill="#ea580c"/>
+  <line x1="159.0" y1="258.5" x2="160.9" y2="258.5" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="159.0" y1="256.3" x2="159.0" y2="260.7" stroke="#0f172a" stroke-width="1.0"/>
+  <line x1="160.9" y1="256.3" x2="160.9" y2="260.7" stroke="#0f172a" stroke-width="1.0"/>
+  <text x="164.9" y="261.7" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="600" fill="#c2410c">24.5 ms</text>
+  <rect x="74" y="265.1" width="144.4" height="9.2" rx="1.8" fill="#dc2626"/>
+  <line x1="217.7" y1="269.7" x2="219.1" y2="269.7" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="217.7" y1="267.5" x2="217.7" y2="271.9" stroke="#0f172a" stroke-width="1.0"/>
+  <line x1="219.1" y1="267.5" x2="219.1" y2="271.9" stroke="#0f172a" stroke-width="1.0"/>
+  <text x="223.1" y="272.9" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="600" fill="#991b1b">164 ms</text>
+  <clipPath id="cardClip2"><rect x="396" y="12" width="372" height="294" rx="7.0"/></clipPath>
+  <rect x="398" y="14.5" width="372" height="294" rx="7.0" fill="#0f172a" fill-opacity="0.045"/>
+  <rect x="396" y="12" width="372" height="294" rx="7.0" fill="#ffffff"/>
+  <g clip-path="url(#cardClip2)"><rect x="396" y="12" width="372" height="38" fill="#f1f5f9"/><rect x="396" y="12" width="372" height="4.0" fill="#059669"/></g>
+  <line x1="396" y1="50" x2="768" y2="50" stroke="#cbd5e1" stroke-width="1.1"/>
+  <rect x="396" y="12" width="372" height="294" rx="7.0" fill="none" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="582.0" y="28.5" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="12.0" font-weight="700" fill="#0f172a">(b) Compiled / C-Extension Latency (Median &amp; IQR, ms)</text>
+  <text x="582.0" y="41.5" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.6" fill="#475569">Note: cisse_rs builds Rust values; CSafeLoader builds CPython PyObjects</text>
+  <rect x="408" y="57" width="9" height="9" rx="2" fill="#059669"/>
+  <text x="420" y="65" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">Rust cisse_rs</text>
+  <rect x="502" y="57" width="9" height="9" rx="2" fill="#ea580c"/>
+  <text x="514" y="65" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">C LibYAML</text>
+  <rect x="584" y="57" width="9" height="9" rx="2" fill="#64748b"/>
+  <text x="596" y="65" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">C Expat XML</text>
+  <rect x="678" y="57" width="9" height="9" rx="2" fill="#475569"/>
+  <text x="690" y="65" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.5" font-weight="600" fill="#1e293b">C json</text>
+  <line x1="458.0" y1="73" x2="458.0" y2="285" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="458.0" y="298" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="9.2" fill="#64748b">0 ms</text>
+  <line x1="511.8" y1="73" x2="511.8" y2="285" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="511.8" y="298" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="9.2" fill="#64748b">3 ms</text>
+  <line x1="565.5" y1="73" x2="565.5" y2="285" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="565.5" y="298" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="9.2" fill="#64748b">6 ms</text>
+  <line x1="619.3" y1="73" x2="619.3" y2="285" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="619.3" y="298" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="9.2" fill="#64748b">9 ms</text>
+  <line x1="673.0" y1="73" x2="673.0" y2="285" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="673.0" y="298" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="9.2" fill="#64748b">12 ms</text>
+  <line x1="458" y1="73" x2="458" y2="285" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="452" y="97.0" text-anchor="end" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">D1 K8s</text>
+  <text x="452" y="109.0" text-anchor="end" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="8.6" fill="#64748b">(factored)</text>
+  <rect x="458" y="77.0" width="24.7" height="9.2" rx="1.8" fill="#059669"/>
+  <line x1="481.7" y1="81.6" x2="484.7" y2="81.6" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="481.7" y1="79.4" x2="481.7" y2="83.8" stroke="#0f172a" stroke-width="1.0"/>
+  <line x1="484.7" y1="79.4" x2="484.7" y2="83.8" stroke="#0f172a" stroke-width="1.0"/>
+  <text x="488.7" y="84.8" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="700" fill="#065f46">1.38 ms</text>
+  <rect x="458" y="88.2" width="140.6" height="9.2" rx="1.8" fill="#ea580c"/>
+  <line x1="594.0" y1="92.8" x2="606.2" y2="92.8" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="594.0" y1="90.6" x2="594.0" y2="95.0" stroke="#0f172a" stroke-width="1.0"/>
+  <line x1="606.2" y1="90.6" x2="606.2" y2="95.0" stroke="#0f172a" stroke-width="1.0"/>
+  <text x="610.2" y="96.0" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="600" fill="#c2410c">7.84 ms</text>
+  <rect x="458" y="99.4" width="17.6" height="9.2" rx="1.8" fill="#64748b"/>
+  <text x="480.4" y="107.2" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="400" fill="#475569">0.98 ms</text>
+  <rect x="458" y="110.6" width="8.5" height="9.2" rx="1.8" fill="#475569"/>
+  <text x="471.1" y="118.4" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="600" fill="#1e293b">0.47 ms</text>
+  <text x="452" y="148.5" text-anchor="end" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">D2 LLM</text>
+  <text x="452" y="160.5" text-anchor="end" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="8.6" fill="#64748b">(flat)</text>
+  <rect x="458" y="128.5" width="22.2" height="9.2" rx="1.8" fill="#059669"/>
+  <line x1="478.8" y1="133.1" x2="481.7" y2="133.1" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="478.8" y1="130.9" x2="478.8" y2="135.3" stroke="#0f172a" stroke-width="1.0"/>
+  <line x1="481.7" y1="130.9" x2="481.7" y2="135.3" stroke="#0f172a" stroke-width="1.0"/>
+  <text x="485.7" y="136.3" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="700" fill="#065f46">1.24 ms</text>
+  <rect x="458" y="139.7" width="182.2" height="9.2" rx="1.8" fill="#ea580c"/>
+  <line x1="633.2" y1="144.3" x2="646.2" y2="144.3" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="633.2" y1="142.1" x2="633.2" y2="146.5" stroke="#0f172a" stroke-width="1.0"/>
+  <line x1="646.2" y1="142.1" x2="646.2" y2="146.5" stroke="#0f172a" stroke-width="1.0"/>
+  <text x="650.2" y="147.5" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="600" fill="#c2410c">10.17 ms</text>
+  <rect x="458" y="150.9" width="12.9" height="9.2" rx="1.8" fill="#64748b"/>
+  <line x1="470.3" y1="155.5" x2="472.0" y2="155.5" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="470.3" y1="153.3" x2="470.3" y2="157.7" stroke="#0f172a" stroke-width="1.0"/>
+  <line x1="472.0" y1="153.3" x2="472.0" y2="157.7" stroke="#0f172a" stroke-width="1.0"/>
+  <text x="476.0" y="158.7" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="400" fill="#475569">0.72 ms</text>
+  <rect x="458" y="162.1" width="5.5" height="9.2" rx="1.8" fill="#475569"/>
+  <text x="467.8" y="169.9" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="600" fill="#1e293b">0.31 ms</text>
+  <text x="452" y="200.0" text-anchor="end" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">D3 IoT</text>
+  <text x="452" y="212.0" text-anchor="end" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="8.6" fill="#64748b">(flat)</text>
+  <rect x="458" y="180.0" width="24.9" height="9.2" rx="1.8" fill="#059669"/>
+  <line x1="481.9" y1="184.6" x2="483.5" y2="184.6" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="481.9" y1="182.4" x2="481.9" y2="186.8" stroke="#0f172a" stroke-width="1.0"/>
+  <line x1="483.5" y1="182.4" x2="483.5" y2="186.8" stroke="#0f172a" stroke-width="1.0"/>
+  <text x="487.5" y="187.8" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="700" fill="#065f46">1.39 ms</text>
+  <rect x="458" y="191.2" width="234.4" height="9.2" rx="1.8" fill="#ea580c"/>
+  <line x1="689.9" y1="195.8" x2="694.1" y2="195.8" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="689.9" y1="193.6" x2="689.9" y2="198.0" stroke="#0f172a" stroke-width="1.0"/>
+  <line x1="694.1" y1="193.6" x2="694.1" y2="198.0" stroke="#0f172a" stroke-width="1.0"/>
+  <text x="698.1" y="199.0" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="600" fill="#c2410c">13.08 ms</text>
+  <rect x="458" y="202.4" width="16.8" height="9.2" rx="1.8" fill="#64748b"/>
+  <text x="479.3" y="210.2" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="400" fill="#475569">0.94 ms</text>
+  <rect x="458" y="213.6" width="7.0" height="9.2" rx="1.8" fill="#475569"/>
+  <text x="469.1" y="221.4" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="600" fill="#1e293b">0.39 ms</text>
+  <text x="452" y="251.5" text-anchor="end" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">D4 Repo</text>
+  <text x="452" y="263.5" text-anchor="end" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="8.6" fill="#64748b">(OpenAPI)</text>
+  <rect x="458" y="231.5" width="7.3" height="9.2" rx="1.8" fill="#059669"/>
+  <text x="469.4" y="239.3" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="700" fill="#065f46">0.41 ms</text>
+  <rect x="458" y="242.7" width="48.1" height="9.2" rx="1.8" fill="#ea580c"/>
+  <line x1="503.9" y1="247.3" x2="509.6" y2="247.3" stroke="#0f172a" stroke-width="1.2"/>
+  <line x1="503.9" y1="245.1" x2="503.9" y2="249.5" stroke="#0f172a" stroke-width="1.0"/>
+  <line x1="509.6" y1="245.1" x2="509.6" y2="249.5" stroke="#0f172a" stroke-width="1.0"/>
+  <text x="513.6" y="250.5" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="600" fill="#c2410c">2.69 ms</text>
+  <rect x="458" y="253.9" width="6.1" height="9.2" rx="1.8" fill="#64748b"/>
+  <text x="468.1" y="261.7" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="400" fill="#475569">0.34 ms</text>
+  <rect x="458" y="265.1" width="2.2" height="9.2" rx="1.8" fill="#475569"/>
+  <text x="464.2" y="272.9" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="600" fill="#1e293b">0.09 ms</text>
+  <clipPath id="cardClip3"><rect x="12" y="318" width="372" height="256" rx="7.0"/></clipPath>
+  <rect x="14" y="320.5" width="372" height="256" rx="7.0" fill="#0f172a" fill-opacity="0.045"/>
+  <rect x="12" y="318" width="372" height="256" rx="7.0" fill="#ffffff"/>
+  <g clip-path="url(#cardClip3)"><rect x="12" y="318" width="372" height="38" fill="#f1f5f9"/><rect x="12" y="318" width="372" height="4.0" fill="#0d9488"/></g>
+  <line x1="12" y1="356" x2="384" y2="356" stroke="#cbd5e1" stroke-width="1.1"/>
+  <rect x="12" y="318" width="372" height="256" rx="7.0" fill="none" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="198.0" y="334.5" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="12.0" font-weight="700" fill="#0f172a">(c) Offline cl100k_base Tokens vs. Minified JSON (=100%)</text>
+  <text x="198.0" y="347.5" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.6" fill="#475569">Shows factored reuse win (D1) vs. unfactored parity/tag cost (D2–D4)</text>
+  <rect x="26" y="363" width="9" height="9" rx="2" fill="#059669"/>
+  <text x="38" y="371" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.0" font-weight="600" fill="#1e293b">CISSE min</text>
+  <rect x="104" y="363" width="9" height="9" rx="2" fill="#3b82f6"/>
+  <text x="116" y="371" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.0" font-weight="600" fill="#1e293b">CISSE min (untagged)</text>
+  <rect x="238" y="363" width="9" height="9" rx="2" fill="#ea580c"/>
+  <text x="250" y="371" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.0" font-weight="600" fill="#1e293b">YAML fmt</text>
+  <rect x="310" y="363" width="9" height="9" rx="2" fill="#94a3b8"/>
+  <text x="322" y="371" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.0" font-weight="600" fill="#1e293b">JSON fmt</text>
+  <line x1="72.0" y1="379" x2="72.0" y2="553" stroke="#e2e8f0" stroke-width="1.0" stroke-dasharray="3,2"/>
+  <text x="72.0" y="566" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="400" fill="#475569">0%</text>
+  <line x1="140.6" y1="379" x2="140.6" y2="553" stroke="#e2e8f0" stroke-width="1.0" stroke-dasharray="3,2"/>
+  <text x="140.6" y="566" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="400" fill="#475569">50%</text>
+  <line x1="209.1" y1="379" x2="209.1" y2="553" stroke="#475569" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <text x="209.1" y="566" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="700" fill="#475569">100%</text>
+  <line x1="277.7" y1="379" x2="277.7" y2="553" stroke="#e2e8f0" stroke-width="1.0" stroke-dasharray="3,2"/>
+  <text x="277.7" y="566" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="400" fill="#475569">150%</text>
+  <line x1="72" y1="379" x2="72" y2="553" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="66" y="398.0" text-anchor="end" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.0" font-weight="700" fill="#0f172a">D1 K8s</text>
+  <text x="66" y="410.0" text-anchor="end" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="8.4" fill="#64748b">(factored)</text>
+  <rect x="72" y="382.0" width="81.7" height="8.0" rx="1.5" fill="#059669"/>
+  <text x="157.2" y="388.9" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.2" font-weight="700" fill="#065f46">59.6%</text>
+  <rect x="72" y="391.5" width="135.7" height="8.0" rx="1.5" fill="#3b82f6"/>
+  <text x="211.2" y="398.4" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.2" font-weight="600" fill="#1d4ed8">99.0%</text>
+  <rect x="72" y="401.0" width="101.0" height="8.0" rx="1.5" fill="#ea580c"/>
+  <text x="176.5" y="407.9" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.2" font-weight="400" fill="#9a3412">73.6%</text>
+  <rect x="72" y="410.5" width="228.2" height="8.0" rx="1.5" fill="#94a3b8"/>
+  <text x="303.7" y="417.4" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.2" font-weight="400" fill="#475569">166.4%</text>
+  <text x="66" y="440.5" text-anchor="end" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.0" font-weight="700" fill="#0f172a">D2 LLM</text>
+  <text x="66" y="452.5" text-anchor="end" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="8.4" fill="#64748b">(flat)</text>
+  <rect x="72" y="424.5" width="137.3" height="8.0" rx="1.5" fill="#059669"/>
+  <text x="212.8" y="431.4" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.2" font-weight="700" fill="#065f46">100.1%</text>
+  <rect x="72" y="434.0" width="134.3" height="8.0" rx="1.5" fill="#3b82f6"/>
+  <text x="209.8" y="440.9" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.2" font-weight="600" fill="#1d4ed8">97.9%</text>
+  <rect x="72" y="443.5" width="161.6" height="8.0" rx="1.5" fill="#ea580c"/>
+  <text x="237.1" y="450.4" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.2" font-weight="400" fill="#9a3412">117.9%</text>
+  <rect x="72" y="453.0" width="195.7" height="8.0" rx="1.5" fill="#94a3b8"/>
+  <text x="271.2" y="459.9" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.2" font-weight="400" fill="#475569">142.7%</text>
+  <text x="66" y="483.0" text-anchor="end" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.0" font-weight="700" fill="#0f172a">D3 IoT</text>
+  <text x="66" y="495.0" text-anchor="end" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="8.4" fill="#64748b">(flat)</text>
+  <rect x="72" y="467.0" width="142.8" height="8.0" rx="1.5" fill="#059669"/>
+  <text x="218.3" y="473.9" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.2" font-weight="700" fill="#065f46">104.1%</text>
+  <rect x="72" y="476.5" width="134.4" height="8.0" rx="1.5" fill="#3b82f6"/>
+  <text x="209.9" y="483.4" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.2" font-weight="600" fill="#1d4ed8">98.0%</text>
+  <rect x="72" y="486.0" width="161.2" height="8.0" rx="1.5" fill="#ea580c"/>
+  <text x="236.7" y="492.9" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.2" font-weight="400" fill="#9a3412">117.5%</text>
+  <rect x="72" y="495.5" width="207.1" height="8.0" rx="1.5" fill="#94a3b8"/>
+  <text x="282.6" y="502.4" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.2" font-weight="400" fill="#475569">151.0%</text>
+  <text x="66" y="525.5" text-anchor="end" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.0" font-weight="700" fill="#0f172a">D4 Repo</text>
+  <text x="66" y="537.5" text-anchor="end" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="8.4" fill="#64748b">(OpenAPI)</text>
+  <rect x="72" y="509.5" width="135.8" height="8.0" rx="1.5" fill="#059669"/>
+  <text x="211.3" y="516.4" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.2" font-weight="700" fill="#065f46">99.1%</text>
+  <rect x="72" y="519.0" width="135.8" height="8.0" rx="1.5" fill="#3b82f6"/>
+  <text x="211.3" y="525.9" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.2" font-weight="600" fill="#1d4ed8">99.1%</text>
+  <rect x="72" y="528.5" width="163.3" height="8.0" rx="1.5" fill="#ea580c"/>
+  <text x="238.8" y="535.4" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.2" font-weight="400" fill="#9a3412">119.1%</text>
+  <rect x="72" y="538.0" width="209.0" height="8.0" rx="1.5" fill="#94a3b8"/>
+  <text x="284.5" y="544.9" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.2" font-weight="400" fill="#475569">152.4%</text>
+  <clipPath id="cardClip4"><rect x="396" y="318" width="372" height="256" rx="7.0"/></clipPath>
+  <rect x="398" y="320.5" width="372" height="256" rx="7.0" fill="#0f172a" fill-opacity="0.045"/>
+  <rect x="396" y="318" width="372" height="256" rx="7.0" fill="#ffffff"/>
+  <g clip-path="url(#cardClip4)"><rect x="396" y="318" width="372" height="38" fill="#f1f5f9"/><rect x="396" y="318" width="372" height="4.0" fill="#7c3aed"/></g>
+  <line x1="396" y1="356" x2="768" y2="356" stroke="#cbd5e1" stroke-width="1.1"/>
+  <rect x="396" y="318" width="372" height="256" rx="7.0" fill="none" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="582.0" y="334.5" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="12.0" font-weight="700" fill="#0f172a">(d) Python Heap Peak vs. Retained (N=500 Cluster, KiB)</text>
+  <text x="582.0" y="347.5" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.6" fill="#475569">tracemalloc: PyYAML has higher parse peak; aliasing reduces retained heap</text>
+  <rect x="412" y="363" width="10" height="9" rx="1.8" fill="#334155"/>
+  <text x="426" y="371" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.0" font-weight="600" fill="#1e293b">Dark bar: Peak during parse (KiB)</text>
+  <rect x="592" y="363" width="10" height="9" rx="1.8" fill="#e2e8f0" stroke="#475569" stroke-width="0.9"/>
+  <text x="606" y="371" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.0" font-weight="600" fill="#1e293b">Light bar: Retained heap (KiB)</text>
+  <line x1="504.0" y1="379" x2="504.0" y2="553" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="504.0" y="566" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" fill="#64748b">0</text>
+  <line x1="541.3" y1="379" x2="541.3" y2="553" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="541.3" y="566" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" fill="#64748b">0.5k</text>
+  <line x1="578.6" y1="379" x2="578.6" y2="553" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="578.6" y="566" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" fill="#64748b">1k</text>
+  <line x1="615.9" y1="379" x2="615.9" y2="553" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="615.9" y="566" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" fill="#64748b">1.5k</text>
+  <line x1="653.2" y1="379" x2="653.2" y2="553" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="653.2" y="566" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" fill="#64748b">2k</text>
+  <line x1="690.5" y1="379" x2="690.5" y2="553" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="690.5" y="566" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.8" fill="#64748b">2.5k</text>
+  <line x1="504" y1="379" x2="504" y2="553" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="498" y="397.0" text-anchor="end" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.4" font-weight="600" fill="#1e293b">PyYAML Safe (anch)</text>
+  <rect x="504" y="384.0" width="179.6" height="10.0" rx="1.8" fill="#ea580c"/>
+  <rect x="504" y="395.2" width="25.3" height="8.5" rx="1.8" fill="#fed7aa" stroke="#ea580c" stroke-width="0.6"/>
+  <text x="687.6" y="393.0" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="700" fill="#0f172a">2407</text>
+  <text x="533.3" y="402.6" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.0" fill="#475569">(339)</text>
+  <text x="498" y="425.0" text-anchor="end" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.4" font-weight="600" fill="#1e293b">CISSE loads (inl)</text>
+  <rect x="504" y="412.0" width="124.0" height="10.0" rx="1.8" fill="#2563eb"/>
+  <rect x="504" y="423.2" width="101.7" height="8.5" rx="1.8" fill="#bfdbfe" stroke="#2563eb" stroke-width="0.6"/>
+  <text x="632.0" y="421.0" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="700" fill="#0f172a">1662</text>
+  <text x="609.7" y="430.6" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.0" fill="#475569">(1363)</text>
+  <text x="498" y="453.0" text-anchor="end" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.4" font-weight="600" fill="#1e293b">CISSE loads (fact)</text>
+  <rect x="504" y="440.0" width="64.2" height="10.0" rx="1.8" fill="#1d4ed8"/>
+  <rect x="504" y="451.2" width="55.0" height="8.5" rx="1.8" fill="#93c5fd" stroke="#1d4ed8" stroke-width="0.6"/>
+  <text x="572.2" y="449.0" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="700" fill="#0f172a">861</text>
+  <text x="563.0" y="458.6" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.0" fill="#475569">(737)</text>
+  <text x="498" y="481.0" text-anchor="end" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.4" font-weight="600" fill="#1e293b">CISSE AST (fact)</text>
+  <rect x="504" y="468.0" width="47.3" height="10.0" rx="1.8" fill="#059669"/>
+  <rect x="504" y="479.2" width="47.3" height="8.5" rx="1.8" fill="#a7f3d0" stroke="#059669" stroke-width="0.6"/>
+  <text x="555.3" y="477.0" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="700" fill="#0f172a">634</text>
+  <text x="555.3" y="486.6" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.0" fill="#475569">(633)</text>
+  <text x="498" y="509.0" text-anchor="end" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.4" font-weight="600" fill="#1e293b">tomllib (inl)</text>
+  <rect x="504" y="496.0" width="36.1" height="10.0" rx="1.8" fill="#0284c7"/>
+  <rect x="504" y="507.2" width="35.8" height="8.5" rx="1.8" fill="#bae6fd" stroke="#0284c7" stroke-width="0.6"/>
+  <text x="544.1" y="505.0" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="700" fill="#0f172a">483</text>
+  <text x="543.8" y="514.6" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.0" fill="#475569">(480)</text>
+  <text x="498" y="537.0" text-anchor="end" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.4" font-weight="600" fill="#1e293b">json.loads (C)</text>
+  <rect x="504" y="524.0" width="23.9" height="10.0" rx="1.8" fill="#475569"/>
+  <rect x="504" y="535.2" width="23.8" height="8.5" rx="1.8" fill="#cbd5e1" stroke="#475569" stroke-width="0.6"/>
+  <text x="531.9" y="533.0" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="700" fill="#0f172a">320</text>
+  <text x="531.8" y="542.6" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="8.0" fill="#475569">(319)</text>
+</svg>

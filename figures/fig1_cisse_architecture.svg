@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 434" width="780" height="434">
+  <defs>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#334155"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#1d4ed8"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#059669"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#d97706"/></marker>
+    <marker id="arrPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="1" y="1" width="778" height="432" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="14" y1="21.5" x2="128" y2="21.5" stroke="#94a3b8" stroke-width="1.1"/>
+  <text x="390.0" y="25.5" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="11.2" font-weight="700" letter-spacing="0.4" fill="#1e3a8a">CISSE v1.1.0 PARSING STAGES, RESOURCE LIMITS, AND OUTPUT PATHS</text>
+  <line x1="652" y1="21.5" x2="766" y2="21.5" stroke="#94a3b8" stroke-width="1.1"/>
+  <clipPath id="cardClip1"><rect x="12" y="38" width="158" height="340" rx="7.0"/></clipPath>
+  <rect x="14" y="40.5" width="158" height="340" rx="7.0" fill="#0f172a" fill-opacity="0.045"/>
+  <rect x="12" y="38" width="158" height="340" rx="7.0" fill="#ffffff"/>
+  <g clip-path="url(#cardClip1)"><rect x="12" y="38" width="158" height="32.0" fill="#f1f5f9"/><rect x="12" y="38" width="158" height="4.0" fill="#1e3a8a"/></g>
+  <line x1="12" y1="70.0" x2="170" y2="70.0" stroke="#cbd5e1" stroke-width="1.1"/>
+  <rect x="12" y="38" width="158" height="340" rx="7.0" fill="none" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="91.0" y="59.0" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">1. Input Validation</text>
+  <rect x="21" y="80" width="140" height="62" rx="5.0" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="91.0" y="99" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="11.8" font-weight="700" fill="#1e3a8a">UTF-8 Input</text>
+  <text x="91.0" y="116" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="10.2" fill="#1d4ed8">.cisse / HTTP body</text>
+  <text x="91.0" y="132" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.0" fill="#475569">Raw byte length B</text>
+  <line x1="91.0" y1="142" x2="91.0" y2="156" stroke="#475569" stroke-width="1.5" marker-end="url(#arrSlate)"/>
+  <rect x="21" y="158" width="140" height="88" rx="5.0" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2"/>
+  <rect x="22.5" y="162" width="3.2" height="80" rx="1.5" fill="#d97706"/>
+  <text x="93.0" y="176" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="11.2" font-weight="700" fill="#92400e">Pre-Decode Byte Cap</text>
+  <text x="93.0" y="194" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="10.2" font-weight="700" fill="#b45309">len(B) ≤ max_bytes</text>
+  <text x="93.0" y="211" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" fill="#78350f">10 MiB default in O(1)</text>
+  <text x="93.0" y="228" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="9.6" fill="#92400e">HTTP 411/413/431/501</text>
+  <line x1="91.0" y1="246" x2="91.0" y2="260" stroke="#475569" stroke-width="1.5" marker-end="url(#arrSlate)"/>
+  <rect x="21" y="262" width="140" height="104" rx="5.0" fill="#fff1f2" stroke="#fda4af" stroke-width="1.2"/>
+  <text x="91.0" y="281" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="11.2" font-weight="700" fill="#881337">Encoding Checks</text>
+  <text x="91.0" y="298" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" fill="#334155">Valid UTF-8 decode</text>
+  <text x="91.0" y="316" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.0" fill="#9f1239">Reject surrogates &amp; ctl:</text>
+  <text x="91.0" y="334" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="10.0" font-weight="700" fill="#be123c">U+D800–U+DFFF</text>
+  <text x="91.0" y="351" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="10.0" font-weight="700" fill="#be123c">0x00–0x1F, 0x7F</text>
+  <line x1="170" y1="208" x2="190" y2="208" stroke="#334155" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <clipPath id="cardClip2"><rect x="192" y="38" width="174" height="340" rx="7.0"/></clipPath>
+  <rect x="194" y="40.5" width="174" height="340" rx="7.0" fill="#0f172a" fill-opacity="0.045"/>
+  <rect x="192" y="38" width="174" height="340" rx="7.0" fill="#ffffff"/>
+  <g clip-path="url(#cardClip2)"><rect x="192" y="38" width="174" height="32.0" fill="#f1f5f9"/><rect x="192" y="38" width="174" height="4.0" fill="#059669"/></g>
+  <line x1="192" y1="70.0" x2="366" y2="70.0" stroke="#cbd5e1" stroke-width="1.1"/>
+  <rect x="192" y="38" width="174" height="340" rx="7.0" fill="none" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="279.0" y="59.0" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">2. Scanner (Lexer)</text>
+  <rect x="201" y="80" width="156" height="70" rx="5.0" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+  <text x="279.0" y="99" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#14532d">Regex-Chunk Lexing</text>
+  <text x="279.0" y="117" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="10.2" fill="#15803d">Pattern.match(s, p)</text>
+  <text x="279.0" y="135" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.0" fill="#166534">Contiguous token runs</text>
+  <line x1="279.0" y1="150" x2="279.0" y2="163" stroke="#475569" stroke-width="1.5" marker-end="url(#arrSlate)"/>
+  <rect x="201" y="165" width="156" height="118" rx="5.0" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.2"/>
+  <text x="279.0" y="183" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="11.2" font-weight="700" fill="#0c4a6e">Scalar Inference Infer(w)</text>
+  <text x="279.0" y="201" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="9.8" fill="#0369a1">1. &quot;...&quot; → STR</text>
+  <text x="279.0" y="217" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="9.8" fill="#0369a1">2. true | false → BLN</text>
+  <text x="279.0" y="233" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="9.8" fill="#0369a1">3. null → NUL</text>
+  <text x="279.0" y="250" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="9.8" font-weight="700" fill="#0284c7">4. TST → DT → RL → INT</text>
+  <text x="279.0" y="269" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.8" fill="#334155">Explicit: <tspan font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-weight="700">DGT | CHR | WD</tspan></text>
+  <line x1="279.0" y1="283" x2="279.0" y2="296" stroke="#475569" stroke-width="1.5" marker-end="url(#arrSlate)"/>
+  <rect x="201" y="298" width="156" height="68" rx="5.0" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.2"/>
+  <text x="279.0" y="316" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="11.2" font-weight="700" fill="#581c87">Colon &amp; Trivia Rules</text>
+  <text x="279.0" y="334" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.0" fill="#6b21a8">ISO-8601 TST pre-match</text>
+  <text x="279.0" y="352" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="10.0" font-weight="700" fill="#7e22ce">[ ] { } : , | # //</text>
+  <line x1="366" y1="208" x2="386" y2="208" stroke="#334155" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <clipPath id="cardClip3"><rect x="388" y="38" width="178" height="340" rx="7.0"/></clipPath>
+  <rect x="390" y="40.5" width="178" height="340" rx="7.0" fill="#0f172a" fill-opacity="0.045"/>
+  <rect x="388" y="38" width="178" height="340" rx="7.0" fill="#ffffff"/>
+  <g clip-path="url(#cardClip3)"><rect x="388" y="38" width="178" height="32.0" fill="#f1f5f9"/><rect x="388" y="38" width="178" height="4.0" fill="#0d9488"/></g>
+  <line x1="388" y1="70.0" x2="566" y2="70.0" stroke="#cbd5e1" stroke-width="1.1"/>
+  <rect x="388" y="38" width="178" height="340" rx="7.0" fill="none" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="477.0" y="59.0" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">3. Parser &amp; Ref DAG</text>
+  <rect x="397" y="80" width="160" height="70" rx="5.0" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="477.0" y="99" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a">Recursive Descent</text>
+  <text x="477.0" y="117" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" fill="#1d4ed8">2-token header lookahead</text>
+  <text x="477.0" y="135" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="10.0" fill="#2563eb">[ID: …] &amp; TYPE{…}</text>
+  <line x1="477.0" y1="150" x2="477.0" y2="163" stroke="#475569" stroke-width="1.5" marker-end="url(#arrSlate)"/>
+  <rect x="397" y="165" width="160" height="76" rx="5.0" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2"/>
+  <rect x="398.5" y="169" width="3.2" height="68" rx="1.5" fill="#d97706"/>
+  <text x="479.0" y="183" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="11.2" font-weight="700" fill="#92400e">Parser Limits</text>
+  <text x="479.0" y="201" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="10.0" font-weight="700" fill="#b45309">depth ≤ 64 | items ≤ 100k</text>
+  <text x="479.0" y="218" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.0" fill="#78350f">1 MiB string limit</text>
+  <text x="479.0" y="233" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.8" fill="#92400e">Duplicate keys rejected</text>
+  <line x1="477.0" y1="241" x2="477.0" y2="254" stroke="#475569" stroke-width="1.5" marker-end="url(#arrSlate)"/>
+  <rect x="397" y="256" width="160" height="110" rx="5.0" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="477.0" y="275" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#134e4a">Acyclic #@id Resolver</text>
+  <text x="477.0" y="293" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.2" fill="#0f766e">Memoized DFS lookup</text>
+  <text x="477.0" y="311" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="10.2" font-weight="700" fill="#0d9488">Θ(B + |V| + |E|) time</text>
+  <text x="477.0" y="329" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.0" fill="#334155">Active <tspan font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace">visiting</tspan> set:</text>
+  <text x="477.0" y="347" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.0" font-weight="700" fill="#be123c">Rejects cycles &amp; fwd refs</text>
+  <path d="M 566,195 L 579,195 L 579,130 L 590,130" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrBlue)"/>
+  <path d="M 566,295 L 579,295 L 579,276 L 590,276" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <clipPath id="cardClip4"><rect x="592" y="38" width="176" height="340" rx="7.0"/></clipPath>
+  <rect x="594" y="40.5" width="176" height="340" rx="7.0" fill="#0f172a" fill-opacity="0.045"/>
+  <rect x="592" y="38" width="176" height="340" rx="7.0" fill="#ffffff"/>
+  <g clip-path="url(#cardClip4)"><rect x="592" y="38" width="176" height="32.0" fill="#f1f5f9"/><rect x="592" y="38" width="176" height="4.0" fill="#7c3aed"/></g>
+  <line x1="592" y1="70.0" x2="768" y2="70.0" stroke="#cbd5e1" stroke-width="1.1"/>
+  <rect x="592" y="38" width="176" height="340" rx="7.0" fill="none" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="680.0" y="59.0" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">4. Output Paths</text>
+  <rect x="601" y="80" width="158" height="102" rx="5.0" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.2"/>
+  <text x="680.0" y="99" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="11.2" font-weight="700" fill="#1e3a8a">parseDocument()</text>
+  <text x="680.0" y="117" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.8" font-weight="700" fill="#1e40af">Frozen AST (DAG)</text>
+  <text x="680.0" y="134" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.0" fill="#1d4ed8">Shared immutable nodes</text>
+  <text x="680.0" y="152" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="10.0" font-weight="700" fill="#1e3a8a">Time:  Θ(B + n)</text>
+  <text x="680.0" y="169" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="10.0" font-weight="700" fill="#1e3a8a">Space: Θ(|V|)</text>
+  <rect x="601" y="194" width="158" height="172" rx="5.0" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.2"/>
+  <text x="680.0" y="213" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="10.8" font-weight="700" fill="#14532d">loads() / to_json()</text>
+  <text x="680.0" y="231" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.8" font-weight="700" fill="#166534">Unaliased Host Tree</text>
+  <text x="680.0" y="248" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.0" fill="#15803d">Isolated dict / Rust Value</text>
+  <rect x="607" y="258" width="146" height="98" rx="4.0" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2"/>
+  <rect x="608.5" y="262" width="3.2" height="90" rx="1.5" fill="#d97706"/>
+  <text x="682.0" y="276" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#92400e">Expansion Cap</text>
+  <text x="682.0" y="293" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="9.8" font-weight="700" fill="#b45309">ProjectionBudget</text>
+  <text x="682.0" y="310" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.0" fill="#78350f">N<tspan dy="3" font-size="8">max</tspan><tspan dy="-3">&#160;= 250,000</tspan></text>
+  <text x="682.0" y="328" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.0" font-weight="700" fill="#92400e">Caps O(k<tspan dy="-4" font-size="8.0">d</tspan><tspan dy="4">) unfolding</tspan></text>
+  <text x="682.0" y="344" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="9.8" fill="#78350f">and post-expansion depth</text>
+  <rect x="12" y="388" width="756" height="36" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="254" y1="394" x2="254" y2="418" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="522" y1="394" x2="522" y2="418" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="133" y="403" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.8" font-weight="700" fill="#1e3a8a">Python 3.12 Reference</text>  <text x="133" y="417" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#475569">stdlib only (884 core SLOC)</text>
+  <text x="388" y="403" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.8" font-weight="700" fill="#b45309">Safe Rust Crate (cisse_rs)</text>  <text x="388" y="417" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#475569">1,773 core SLOC + OpenAPI HTTP</text>
+  <text x="645" y="403" text-anchor="middle" font-family="'Noto Sans', 'DejaVu Sans', Arial, sans-serif" font-size="10.8" font-weight="700" fill="#065f46">LLM Tooling (cisse_ai.py)</text>  <text x="645" y="417" text-anchor="middle" font-family="'Noto Sans Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#475569">GBNF grammar + framed stream</text>
+</svg>

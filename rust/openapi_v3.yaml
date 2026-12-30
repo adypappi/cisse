@@ -1,0 +1,203 @@
+openapi: 3.0.3
+info:
+  title: CISSE v1.1.0 Format Management API
+  version: 1.1.0
+  description: >
+    Zero-dependency, security-hardened REST API for parsing, validating,
+    formatting, and converting CISSE (Comprehensive Intuitive Simple Structured
+    Exchange) v1.0.0 documents.
+  license:
+    name: MIT
+servers:
+  - url: http://127.0.0.1:8080
+    description: Local host CISSE management server
+paths:
+  /health:
+    get:
+      summary: Health check
+      operationId: getHealth
+      responses:
+        "200":
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, version]
+                properties:
+                  status:
+                    type: string
+                    example: ok
+                  version:
+                    type: string
+                    example: 1.0.0
+  /openapi.yaml:
+    get:
+      summary: Retrieve OpenAPI v3.0.3 specification
+      operationId: getOpenApiSpec
+      responses:
+        "200":
+          description: OpenAPI v3.0.3 YAML document
+          content:
+            application/yaml:
+              schema:
+                type: string
+  /v1/cisse/validate:
+    post:
+      summary: Validate a CISSE v1.0.0 payload against security & grammar invariants
+      operationId: validateCisse
+      requestBody:
+        required: true
+        content:
+          text/plain:
+            schema:
+              type: string
+              example: '[LocalHost: hostname: pstldev02 | port: INT: 8080 | tls: BLN: true]'
+      responses:
+        "200":
+          description: Validation result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationResponse"
+        "400":
+          description: Syntax, type, or security policy violation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "413":
+          description: Payload exceeds configured maxBytes limit
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /v1/cisse/parse:
+    post:
+      summary: Parse a CISSE v1.0.0 payload and return projected JSON + node statistics
+      operationId: parseCisse
+      requestBody:
+        required: true
+        content:
+          text/plain:
+            schema:
+              type: string
+      responses:
+        "200":
+          description: Parsed CISSE document projected to JSON
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ParseResponse"
+        "400":
+          description: Syntax, type, or security policy violation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "413":
+          description: Payload exceeds configured maxBytes limit
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /v1/cisse/to-json:
+    post:
+      summary: Convert a CISSE v1.0.0 document directly to JSON
+      operationId: convertCisseToJson
+      requestBody:
+        required: true
+        content:
+          text/plain:
+            schema:
+              type: string
+      responses:
+        "200":
+          description: JSON array of top-level projected CISSE nodes
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {}
+        "400":
+          description: Syntax, type, or security policy violation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /v1/cisse/to-hocon:
+    post:
+      summary: Convert a CISSE document into HOCON (Human-Optimized Config Object Notation)
+      operationId: convertCisseToHocon
+      requestBody:
+        required: true
+        content:
+          text/plain:
+            schema:
+              type: string
+      responses:
+        "200":
+          description: Formatted HOCON configuration document
+          content:
+            application/hocon:
+              schema:
+                type: string
+        "400":
+          description: Syntax, type, or security policy violation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /v1/cisse/format:
+    post:
+      summary: Canonicalize and re-serialize a CISSE v1.0.0 document
+      operationId: formatCisse
+      requestBody:
+        required: true
+        content:
+          text/plain:
+            schema:
+              type: string
+      responses:
+        "200":
+          description: Formatted CISSE v1.0.0 document
+          content:
+            text/plain:
+              schema:
+                type: string
+        "400":
+          description: Syntax, type, or security policy violation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    ValidationResponse:
+      type: object
+      required: [valid, nodeCount, definitionCount]
+      properties:
+        valid:
+          type: boolean
+        nodeCount:
+          type: integer
+        definitionCount:
+          type: integer
+    ParseResponse:
+      type: object
+      required: [valid, nodes]
+      properties:
+        valid:
+          type: boolean
+        nodes:
+          type: array
+          items: {}
+    ErrorResponse:
+      type: object
+      required: [error, kind]
+      properties:
+        error:
+          type: string
+        kind:
+          type: string
+          enum: [SyntaxError, TypeError, SecurityError, BadRequest, PayloadTooLarge]

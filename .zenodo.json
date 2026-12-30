@@ -1,0 +1,77 @@
+{
+  "title": "CISSE v1.1.0: Design, Parsing Complexity, and Empirical Evaluation of a Compact Textual Data Format",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-30",
+  "version": "1.0.0",
+  "description": "<p>We describe the syntax, parsing model, and empirical trade-offs of <strong>CISSE v1.1.0</strong> (<em>Comprehensive Intuitive Simple Structured Exchange</em>), a textual data format developed for service manifests, security policies, and structured language-model payloads where comments, calendar dates, explicit nulls, and intra-document block reuse are needed without adopting a full YAML processor.</p><p>CISSE uses bracketed entities (<code>[...]</code>), braced arrays (<code>{...}</code>), unquoted property keys, ten scalar types, and acyclic block references (<code>#@id</code>) parsed with two-token header lookahead. Building and resolving the immutable AST takes &Theta;(B + |V| + |E|) time in input bytes B, syntactic nodes |V|, and reference sites |E|; projecting the DAG into isolated host objects is capped at &Theta;(B + min(N_exp, N_max)) by an expansion counter.</p><p>We evaluate standard-library Python 3.12 (884 core SLOC) and safe Rust 1.94 (1,773 core SLOC, <code>#![forbid(unsafe_code)]</code>) implementations—both executing all 33 vectors directly from <code>conformance_vectors.json</code>—against <code>json</code>, <code>tomllib</code>, <code>xml.etree</code>, <code>PyYAML</code> 6.0.3, and <code>pyhocon</code> 0.3.63 across three synthetic workloads (<code>D1</code>&ndash;<code>D3</code>) and an author-curated in-repository OpenAPI/DevSecOps bundle (<code>D4</code>), archiving all 2,018 raw trial timings in <code>benchmarks/raw_trials.csv</code> and <code>benchmarks/results.json</code>. In pure Python, <code>cisse.loads()</code> parses 4.8x&ndash;6.2x faster than <code>PyYAML SafeLoader</code> and 29.2x&ndash;41.6x faster than <code>pyhocon</code>, but runs 1.8x&ndash;2.0x slower than <code>tomllib</code> on flat corpora and 26x&ndash;57x slower than C <code>json.loads()</code>. Heap profiling via <code>tracemalloc</code> shows that <code>PyYAML</code> incurs 2.8x&ndash;3.6x higher transient parse peaks while retaining less post-parse memory on anchored inputs due to mutable dict aliasing. On static <code>tiktoken</code> counts, <code>#@id</code> factoring cuts <code>cl100k_base</code> tokens by 40.4% over minified JSON on <code>D1</code>, whereas unfactored minified payloads remain near parity (-2.1% to +4.1%). We also supply a tested GBNF grammar (noting it constrains context-free syntax only) and evaluate an incremental frame reader against newline-delimited JSON.</p>",
+  "creators": [
+    {
+      "name": "Djiguiba, Antimbé O.",
+      "affiliation": "Sysetele / Adypappi Research & Development, Paris-Saclay, France",
+      "orcid": ""
+    },
+    {
+      "name": "Mallet, B. Y.",
+      "affiliation": "Sysetele / Adypappi Research & Development, Paris-Saclay, France"
+    },
+    {
+      "name": "Konaté, L. K.",
+      "affiliation": "Sysetele / Adypappi Research & Development, Paris-Saclay, France"
+    }
+  ],
+  "access_right": "open",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "Textual Data Formats",
+    "Recursive-Descent Parsing",
+    "Acyclic Reference Graphs",
+    "Empirical Performance Evaluation",
+    "GBNF",
+    "Incremental Parsing",
+    "DevSecOps",
+    "Type Inference"
+  ],
+  "related_identifiers": [
+    {
+      "relation": "isSupplementTo",
+      "identifier": "https://github.com/adypappi/cisse",
+      "scheme": "url"
+    }
+  ],
+  "references": [
+    "T. Bray, Ed., \"The JavaScript Object Notation (JSON) Data Interchange Format,\" IETF RFC 8259, Dec. 2017.",
+    "O. Ben-Kiki, C. Evans, and I. döt Net, \"YAML Ain't Markup Language (YAML) Version 1.2,\" 3rd ed., Oct. 2021.",
+    "T. Bray, J. Paoli, C. M. Sperberg-McQueen, E. Maler, and F. Yergeau, \"Extensible Markup Language (XML) 1.0 (Fifth Edition),\" W3C Recommendation, Nov. 2008.",
+    "OWASP Foundation, \"XML External Entity (XXE) Prevention Cheat Sheet,\" OWASP Cheat Sheet Series, 2025.",
+    "T. Preston-Werner et al., \"TOML: Tom's Obvious, Minimal Language, v1.0.0,\" Jan. 2021.",
+    "A. Kishore and J. Tucker, \"JSON5 Data Interchange Format (v1.0.0),\" https://spec.json5.org/, 2018.",
+    "Lightbend Inc., \"HOCON: Human-Optimized Config Object Notation,\" https://github.com/lightbend/config, 2023.",
+    "K. Marchán et al., \"KDL Document Language Specification (v2.0.0),\" https://kdl.dev/, 2024.",
+    "M. van Lohuizen, \"CUE: Configure, Unify, Execute,\" https://cuelang.org/, 2019.",
+    "F. Yergeau, \"UTF-8, a transformation format of ISO 10646,\" IETF RFC 3629, Nov. 2003.",
+    "G. Klyne and C. Newman, \"Date and Time on the Internet: Timestamps,\" IETF RFC 3339, Jul. 2002.",
+    "D. E. Knuth, \"Top-Down Syntax Analysis,\" Acta Informatica, vol. 1, no. 2, pp. 79-110, 1971.",
+    "A. V. Aho, M. S. Lam, R. Sethi, and J. D. Ullman, Compilers: Principles, Techniques, and Tools, 2nd ed. Boston, MA, USA: Addison-Wesley, 2006.",
+    "IEEE Computer Society, \"IEEE Standard for Floating-Point Arithmetic,\" IEEE Std 754-2019, Jul. 2019.",
+    "S. A. Crosby and D. S. Wallach, \"Denial of Service via Algorithmic Complexity Attacks,\" in Proc. 12th USENIX Security Symp., Washington, DC, USA, Aug. 2003, pp. 29-44.",
+    "F. Momot, S. Bratus, S. M. Hallberg, and M. L. Patterson, \"The Seven Turrets of Babel: A Taxonomy of LangSec Errors and How to Expunge Them,\" in Proc. IEEE Cybersecurity Development (SecDev), Boston, MA, USA, Nov. 2016, pp. 45-52.",
+    "N. Sériot, \"Parsing JSON is a Minefield,\" Oct. 2016. https://seriot.ch/projects/parsing_json.html",
+    "A. Georges, D. Buytaert, and L. Eeckhout, \"Statistically Rigorous Java Performance Evaluation,\" in Proc. 22nd ACM SIGPLAN Conf. OOPSLA, Montreal, QC, Canada, Oct. 2007, pp. 57-76.",
+    "T. Mytkowicz, A. Diwan, M. Hauswirth, and P. F. Sweeney, \"Producing Wrong Data Without Doing Anything Obviously Wrong,\" in Proc. 14th Int. Conf. ASPLOS, Washington, DC, USA, Mar. 2009, pp. 265-276.",
+    "OpenAPI Initiative, \"OpenAPI Specification v3.0.3,\" Linux Foundation, Feb. 2020. https://spec.openapis.org/oas/v3.0.3",
+    "A. Vaswani et al., \"Attention Is All You Need,\" in Advances in Neural Information Processing Systems (NeurIPS), vol. 30, 2017, pp. 5998-6008.",
+    "R. Sennrich, B. Haddow, and A. Birch, \"Neural Machine Translation of Rare Words with Subword Units,\" in Proc. 54th Annu. Meeting Assoc. Comput. Linguistics (ACL), Berlin, Germany, Aug. 2016, pp. 1715-1725.",
+    "Z. R. Tam, C.-K. Wu, Y.-L. Tsai, C.-Y. Lin, H.-Y. Lee, and Y.-N. Chen, \"Let Me Speak Freely? A Study on the Impact of Format Restrictions on Performance of Large Language Models,\" in Proc. Conf. Empirical Methods in Natural Language Processing (EMNLP): Industry Track, Miami, FL, USA, Nov. 2024, pp. 1218-1236.",
+    "W. Kwon et al., \"Efficient Memory Management for Large Language Model Serving with PagedAttention,\" in Proc. 29th ACM Symp. Operating Systems Principles (SOSP), Koblenz, Germany, Oct. 2023, pp. 611-626.",
+    "L. Zheng et al., \"SGLang: Efficient Execution of Structured Language Model Programs,\" in Advances in Neural Information Processing Systems (NeurIPS), vol. 37, 2024.",
+    "B. Willard and R. Louf, \"Efficient Guided Generation for Large Language Models,\" arXiv:2307.09702, 2023.",
+    "L. Beurer-Kellner, M. Fischer, and M. Vechev, \"Guiding LLMs The Right Way: Fast, Non-Invasive Constrained Generation,\" in Proc. 41st Int. Conf. Machine Learning (ICML), PMLR, vol. 235, 2024, pp. 3658-3673.",
+    "Y. Dong, C. F. Ruan, Y. Cai, R. Lai, Z. Xu, Y. Zhao, and T. Chen, \"XGrammar: Flexible and Efficient Structured Generation Engine for Large Language Models,\" arXiv:2411.15100, 2024.",
+    "T. Schick et al., \"Toolformer: Language Models Can Teach Themselves to Use Tools,\" in Advances in Neural Information Processing Systems (NeurIPS), vol. 36, 2023, pp. 68539-68551.",
+    "S. Yao, J. Zhao, D. Yu, N. Du, I. Shafran, K. Narasimhan, and Y. Cao, \"ReAct: Synergizing Reasoning and Acting in Language Models,\" in Proc. 11th Int. Conf. Learning Representations (ICLR), Kigali, Rwanda, May 2023.",
+    "Anthropic, \"Model Context Protocol (MCP) Specification,\" Nov. 2024. https://modelcontextprotocol.io/",
+    "C. Bormann and P. Hoffman, \"Concise Binary Object Representation (CBOR),\" IETF RFC 8949, Dec. 2020."
+  ],
+  "notes": "Corresponding Author: Dr. Ing. Antimbé O. Djiguiba (infracloud@sysetele.com). Canonical repository: https://github.com/adypappi/cisse"
+}

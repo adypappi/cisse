@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CISSE v1.1.0: Design, Parsing Complexity, and Empirical Evaluation of a Compact Textual Data Format</title>
+
+  <!-- Google Scholar / Highwire Press Meta Tags -->
+  <meta name="citation_title" content="CISSE v1.1.0: Design, Parsing Complexity, and Empirical Evaluation of a Compact Textual Data Format">
+  <meta name="citation_author" content="Djiguiba, Antimbé O.">
+  <meta name="citation_author" content="Mallet, B. Y.">
+  <meta name="citation_author" content="Konaté, L. K.">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_pdf_url" content="https://adypappi.github.io/cisse/cisse_v1_0_0_academic_specification_whitepaper.pdf">
+  <meta name="citation_abstract_html_url" content="https://adypappi.github.io/cisse/">
+  <meta name="citation_technical_report_institution" content="Sysetele / Adypappi Research & Development">
+  <meta name="citation_keywords" content="Textual Data Formats; Recursive-Descent Parsing; Acyclic Reference Graphs; Empirical Performance Evaluation; GBNF; Incremental Parsing">
+  <meta name="citation_language" content="en">
+
+  <!-- Dublin Core Meta Tags -->
+  <meta name="DC.title" content="CISSE v1.1.0: Design, Parsing Complexity, and Empirical Evaluation of a Compact Textual Data Format">
+  <meta name="DC.creator" content="Dr. Ing. Antimbé O. Djiguiba">
+  <meta name="DC.creator" content="Ing. B. Y. Mallet">
+  <meta name="DC.creator" content="Ing. L. K. Konaté">
+  <meta name="DC.issued" content="2026-12-30">
+  <meta name="DC.publisher" content="Sysetele / Adypappi Research & Development">
+  <meta name="DC.format" content="application/pdf">
+  <meta name="DC.language" content="en">
+  <meta name="DC.identifier" content="https://github.com/adypappi/cisse">
+
+  <!-- Open Graph Cards -->
+  <meta property="og:title" content="CISSE v1.1.0: Design, Parsing Complexity, and Empirical Evaluation of a Compact Textual Data Format">
+  <meta property="og:description" content="Technical report (manuscript v1.0.0) and empirical evaluation by Dr. Ing. Antimbé O. Djiguiba et al.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://github.com/adypappi/cisse">
+
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --code-bg: #0f172a;
+      --code-text: #f1f5f9;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+    header {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 40px 0;
+      margin-bottom: 32px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .paper-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary-light);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 1.95rem;
+      line-height: 1.3;
+      color: #0f172a;
+      margin: 0 0 16px 0;
+    }
+    .authors {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+    .lead-author {
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .affiliations {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 2px 4px rgba(30, 58, 138, 0.2);
+    }
+    .btn-primary:hover {
+      background: #172554;
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--card-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    }
+    h2 {
+      font-size: 1.3rem;
+      color: #0f172a;
+      margin-top: 0;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 8px;
+    }
+    p {
+      margin: 0 0 14px 0;
+    }
+    .abstract-text {
+      text-align: justify;
+    }
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .highlight-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px;
+    }
+    .highlight-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 16px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+    .citation-box {
+      position: relative;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #334155;
+      color: white;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .copy-btn:hover {
+      background: #475569;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="paper-badge">Technical Report &amp; Specification (Manuscript v1.0.0 / Spec v1.1.0)</div>
+      <h1>CISSE v1.1.0: Design, Parsing Complexity, and Empirical Evaluation of a Compact Textual Data Format</h1>
+
+      <div class="authors">
+        <span class="lead-author">Dr. Ing. Antimbé O. DJIGUIBA</span><sup>1,*</sup>,
+        <span>Ing. B. Y. MALLET</span><sup>1</sup>,
+        <span>Ing. L. K. KONATÉ</span><sup>1</sup>
+      </div>
+      <div class="affiliations">
+        <sup>1</sup> Sysetele / Adypappi Research &amp; Development, Paris-Saclay, France<br>
+        <sup>*</sup> Corresponding Author: <code>infracloud@sysetele.com</code>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="cisse_v1_0_0_academic_specification_whitepaper.pdf" download>
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+          Download Technical Report PDF (19 Pages)
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/adypappi/cisse" target="_blank" rel="noopener">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path></svg>
+          GitHub Repository
+        </a>
+        <a class="btn btn-secondary" href="benchmarks/raw_trials.csv" download>
+          Raw Trials CSV (2,018 rows)
+        </a>
+        <a class="btn btn-secondary" href="benchmarks/results.json" target="_blank">
+          Results JSON
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="card">
+      <h2>Abstract</h2>
+      <p class="abstract-text">
+        We describe the syntax, parsing model, and empirical trade-offs of <strong>CISSE v1.1.0</strong> (<em>Comprehensive Intuitive Simple Structured Exchange</em>), a textual data format developed for service manifests, security policies, and structured language-model payloads where comments, calendar dates, explicit nulls, and intra-document block reuse are needed without adopting a full YAML processor. CISSE uses bracketed entities (<code>[...]</code>), braced arrays (<code>{...}</code>), unquoted property keys, ten scalar types, and acyclic block references (<code>#@id</code>) parsed with two-token header lookahead. Building and resolving the immutable AST takes &Theta;(B + |V| + |E|) time in input bytes B, syntactic nodes |V|, and reference sites |E|; projecting the DAG into isolated host objects is capped at &Theta;(B + min(N<sub>exp</sub>, N<sub>max</sub>)) by an expansion counter.
+      </p>
+      <p class="abstract-text">
+        We evaluate standard-library Python 3.12 (884 core SLOC) and safe Rust 1.94 (1,773 core SLOC) implementations&mdash;both executing all 33 vectors directly from <code>conformance_vectors.json</code>&mdash;against <code>json</code>, <code>tomllib</code>, <code>xml.etree</code>, <code>PyYAML</code> 6.0.3, and <code>pyhocon</code> 0.3.63 across three synthetic workloads (<code>D1</code>&ndash;<code>D3</code>) and an author-curated in-repository OpenAPI/DevSecOps bundle (<code>D4</code>), archiving all 2,018 raw trial timings. In pure Python, <code>cisse.loads()</code> parses 4.8&times;&ndash;6.2&times; faster than <code>PyYAML SafeLoader</code> and 29.2&times;&ndash;41.6&times; faster than <code>pyhocon</code>, but runs 1.8&times;&ndash;2.0&times; slower than <code>tomllib</code> on flat corpora and 26&times;&ndash;57&times; slower than C <code>json.loads()</code>. Heap profiling via <code>tracemalloc</code> shows that <code>PyYAML</code> incurs 2.8&times;&ndash;3.6&times; higher transient parse peaks while retaining less post-parse memory on anchored inputs due to mutable dict aliasing. On static <code>tiktoken</code> counts, <code>#@id</code> factoring cuts <code>cl100k_base</code> tokens by 40.4% over minified JSON on <code>D1</code>, whereas unfactored minified payloads remain near parity (&minus;2.1% to +4.1%). We also supply a tested GBNF grammar (constraining syntax only) and evaluate an incremental frame reader against newline-delimited JSON.
+      </p>
+      <p><strong>Keywords:</strong> <em>Textual Data Formats, Recursive-Descent Parsing, Acyclic Reference Graphs, Empirical Performance Evaluation, GBNF, Incremental Parsing.</em></p>
+    </section>
+
+    <section class="card">
+      <h2>Measured Trade-Offs &amp; Open Artifacts</h2>
+      <div class="highlights-grid">
+        <div class="highlight-box">
+          <div class="highlight-title">Token &amp; Wire Footprint</div>
+          <div><code>#@id</code> reuse cuts minified <code>cl100k_base</code> tokens by 40.4% on <code>D1</code>; unfactored minified <code>D2</code>&ndash;<code>D4</code> sit near parity with minified JSON (&minus;2.1% to +4.1%).</div>
+        </div>
+        <div class="highlight-box">
+          <div class="highlight-title">Latency &amp; Heap Profile</div>
+          <div>Pure-Python <code>cisse.loads()</code> beats <code>PyYAML SafeLoader</code> (4.8&times;&ndash;6.2&times;) and <code>pyhocon</code> (29.2&times;&ndash;41.6&times;), while <code>tomllib</code> and C <code>json.loads()</code> remain faster on flat inputs.</div>
+        </div>
+        <div class="highlight-box">
+          <div class="highlight-title">Streaming vs. NDJSON</div>
+          <div><code>StreamingCisseParser</code> holds peak frame memory flat at 151&ndash;168 B across 50&ndash;5,000 entities; C NDJSON uses 60&times; less CPU time (4.5 vs. 269.4 &micro;s/frame).</div>
+        </div>
+        <div class="highlight-box">
+          <div class="highlight-title">Direct Shared Conformance</div>
+          <div>884 core SLOC in Python 3.12 and 1,773 core SLOC in safe Rust (<code>#![forbid(unsafe_code)]</code>), both parsing <code>conformance_vectors.json</code> directly and verified via <code>verify_artifacts.py</code>.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Figures (Data-Driven From <code>benchmarks/results.json</code>)</h2>
+
+      <div style="margin-bottom: 24px;">
+        <h3 style="font-size: 1.05rem; color: #1e3a8a; margin-bottom: 8px;">Figure 1: Parsing Stages, Resource Limits, and Output Paths</h3>
+        <a href="figures/fig1_cisse_architecture.svg" target="_blank">
+          <img src="figures/fig1_cisse_architecture.svg" alt="Figure 1: Parsing Stages and Resource Limits" style="width: 100%; border: 1px solid var(--border); border-radius: 6px;">
+        </a>
+      </div>
+
+      <div style="margin-bottom: 24px;">
+        <h3 style="font-size: 1.05rem; color: #1e3a8a; margin-bottom: 8px;">Figure 2: In-Memory Heap Topologies: PyYAML Shared Aliases vs. CISSE Acyclic DAG</h3>
+        <a href="figures/fig4_dag_safety_vs_yaml.svg" target="_blank">
+          <img src="figures/fig4_dag_safety_vs_yaml.svg" alt="Figure 2: Reference Topologies" style="width: 100%; border: 1px solid var(--border); border-radius: 6px;">
+        </a>
+      </div>
+
+      <div style="margin-bottom: 24px;">
+        <h3 style="font-size: 1.05rem; color: #1e3a8a; margin-bottom: 8px;">Figure 3: Empirical Latency, Offline BPE Tokens, and Python Heap Profiling (D1&ndash;D4 &amp; N=500)</h3>
+        <a href="figures/fig2_empirical_benchmarks.svg" target="_blank">
+          <img src="figures/fig2_empirical_benchmarks.svg" alt="Figure 3: Empirical Benchmarks" style="width: 100%; border: 1px solid var(--border); border-radius: 6px;">
+        </a>
+      </div>
+
+      <div style="margin-bottom: 12px;">
+        <h3 style="font-size: 1.05rem; color: #1e3a8a; margin-bottom: 8px;">Figure 4: GBNF Constrained Decoding &amp; Measured Streaming Benchmarks (K=50..5000)</h3>
+        <a href="figures/fig3_ai_agent_streaming.svg" target="_blank">
+          <img src="figures/fig3_ai_agent_streaming.svg" alt="Figure 4: GBNF and Streaming Benchmarks" style="width: 100%; border: 1px solid var(--border); border-radius: 6px;">
+        </a>
+      </div>
+    </section>
+
+    <section class="card citation-box">
+      <h2>Cite This Work</h2>
+      <p>BibTeX entry for this technical report:</p>
+      <button class="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('bibtex').innerText); this.innerText='Copied!'; setTimeout(()=>this.innerText='Copy BibTeX', 2000);">Copy BibTeX</button>
+      <pre id="bibtex">@article{djiguiba2026cisse,
+  title       = {CISSE v1.1.0: Design, Parsing Complexity, and Empirical Evaluation of a Compact Textual Data Format},
+  author      = {Djiguiba, Antimb{\'e} O. and Mallet, B. Y. and Konat{\'e}, L. K.},
+  journal     = {Sysetele / Adypappi Research Technical Report},
+  year        = {2026},
+  month       = {December},
+  url         = {https://github.com/adypappi/cisse},
+  institution = {Sysetele / Adypappi Research \& Development, Paris-Saclay, France}
+}</pre>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Dr. Ing. Antimbé O. Djiguiba, Sysetele / Adypappi Research &amp; Development. Released under CC-BY-4.0 &amp; MIT License.
+    </div>
+  </footer>
+
+</body>
+</html>

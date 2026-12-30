@@ -1,0 +1,14 @@
+[package]
+name = "cisse_rs"
+version = "1.0.0"
+edition = "2021"
+description = "Zero-dependency, modular, security-hardened CISSE parser, serializer, and OpenAPI v3 management service"
+license = "MIT"
+
+[lib]
+name = "cisse_rs"
+path = "src/lib.rs"
+
+[[bin]]
+name = "cisse-api"
+path = "src/main.rs"

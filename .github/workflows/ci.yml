@@ -1,0 +1,45 @@
+name: CISSE Conformance, Benchmarks & Provenance Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify-and-benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install benchmark comparison packages (core CISSE uses stdlib only)
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install PyYAML pyhocon tiktoken
+
+      - name: Run Python & Rust unit and direct-JSON conformance tests
+        run: make test
+
+      - name: Run full cross-format statistical benchmarks (D1-D4, scaling, streaming)
+        run: make bench
+
+      - name: Run independent differential conformance, SHA-256 & CSV audit
+        run: python3 -B verify_artifacts.py --ci
+
+      - name: Upload benchmark artifacts (results.json, raw_trials.csv, datasets)
+        uses: actions/upload-artifact@v4
+        with:
+          name: cisse-benchmark-results
+          path: |
+            benchmarks/results.json
+            benchmarks/raw_trials.csv
+            benchmarks/datasets/

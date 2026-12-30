@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+message: "If you use CISSE, its specification, parsers, or benchmark data, please cite it as below."
+title: "CISSE v1.1.0: Design, Parsing Complexity, and Empirical Evaluation of a Compact Textual Data Format"
+authors:
+  - family-names: "Djiguiba"
+    given-names: "Antimbé O."
+    name-particle: "Dr. Ing."
+    email: "infracloud@sysetele.com"
+    affiliation: "Sysetele / Adypappi Research & Development, Paris-Saclay, France"
+  - family-names: "Mallet"
+    given-names: "B. Y."
+    name-particle: "Ing."
+    affiliation: "Sysetele / Adypappi Research & Development, Paris-Saclay, France"
+  - family-names: "Konaté"
+    given-names: "L. K."
+    name-particle: "Ing."
+    affiliation: "Sysetele / Adypappi Research & Development, Paris-Saclay, France"
+date-released: 2026-12-30
+version: "1.0.0"
+repository-code: "https://github.com/adypappi/cisse"
+url: "https://github.com/adypappi/cisse"
+license: "MIT"
+keywords:
+  - "textual data format"
+  - "recursive-descent parsing"
+  - "acyclic reference graphs"
+  - "empirical performance evaluation"
+  - "GBNF grammar"
+  - "incremental parsing"
+  - "DevSecOps"
+  - "type inference"
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Djiguiba"
+      given-names: "Antimbé O."
+      name-particle: "Dr. Ing."
+      email: "infracloud@sysetele.com"
+      affiliation: "Sysetele / Adypappi Research & Development, Paris-Saclay, France"
+    - family-names: "Mallet"
+      given-names: "B. Y."
+      name-particle: "Ing."
+      affiliation: "Sysetele / Adypappi Research & Development, Paris-Saclay, France"
+    - family-names: "Konaté"
+      given-names: "L. K."
+      name-particle: "Ing."
+      affiliation: "Sysetele / Adypappi Research & Development, Paris-Saclay, France"
+  title: "CISSE v1.1.0: Design, Parsing Complexity, and Empirical Evaluation of a Compact Textual Data Format"
+  year: 2026
+  month: 12
+  journal: "Sysetele / Adypappi Research Technical Report"
+  institution: "Sysetele / Adypappi Research & Development"
+  url: "https://github.com/adypappi/cisse"
